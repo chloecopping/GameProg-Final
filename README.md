@@ -69,11 +69,12 @@ stateDiagram-v2
     Title --> Instructions: I
     Instructions --> Title: Escape
     Play --> GameOver: hearts == 0
-    Play --> Victory: fairy defeated and stone collected
+    Play --> Victory: fairy defeated or stone collected
     GameOver --> Title: Enter
     Victory --> Title: Enter
 ```
 ### Entity States 
+
 
 ### Man Fairy States
 
