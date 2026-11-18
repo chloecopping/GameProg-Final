@@ -1,6 +1,6 @@
 # Final Project
 
-- [ ] Read the [project requirements](http://game.singh.gg/docs/project/requirements).
+- [x] Read the [project requirements](http://game.singh.gg/docs/project/requirements).
 - [ ] Replace the sample proposal below with the one for your game idea.
 - [ ] Submit your proposal by November 17 @ 23:59 and get it greenlit by Vik.
 - [ ] Place any assets in `assets/` and add them to `src/assets.js`.
