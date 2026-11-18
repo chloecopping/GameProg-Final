@@ -60,8 +60,6 @@ This game is going to be a fantasy type rpg game. You are going to be chased by 
 
 ## 🤖 State Diagram
 
-This contract doesn't include **Entity state machine**, so only the game states need a diagram.
-
 ### Game States 
 ```mermaid
 stateDiagram-v2
@@ -110,7 +108,7 @@ stateDiagram-v2
 
 | Thing with types | Base class | Subclasses                                                                                                      | What the base class shares                        |
 | ---------------- | ---------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Power-up         | `PowerUp`  | `FairyDust`, `HealthStone`, | Position, sprite, collision with the player, `collect()`  |
+| Pickup | `PowerUp`  | `FairyDust`, `HealthStone`, | Position, sprite, collision with the player, `collect()`  |
 | Character            | Entity          | `Player`  `ManFairy` |  Position, size, health, sprite, state machine hitbox `takeDamage()`| 
 Tile | — | — | Sprite, or blocked movements
 
@@ -149,7 +147,7 @@ The level and score sit in the top corners, with the hearts next to the score, s
 
 ### 🔊 Sounds
 
-- The sound effects and music come from [CS50's Breakout](https://github.com/games50/zelda) by Colton Ogden. The game is inspired by the Zelda Ocarina of Time, so I wanted to
+- The sound effects and music come from [CS50's Zelda](https://github.com/games50/zelda) by Colton Ogden. The game is inspired by the Zelda Ocarina of Time, so I wanted to
   keep the zelda sounds in this project.
 
 ## 📦 Code Packages
