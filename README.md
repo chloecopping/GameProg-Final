@@ -24,10 +24,7 @@ Using Matter.js? Uncomment its `<script>` tag in `index.html` and the build will
 
 ---
 
-# Sample Proposal - Breakout
-
-> [!note]
-> This is the proposal for the Breakout you built this semester, written as if it didn't exist yet. It's a solo contract. A duo or trio contract looks the same, just with more features and techniques.
+#  Proposal - Man Fairy
 
 ## ✒️ Pitch
 
@@ -35,26 +32,26 @@ This game is going to be a fantasy type rpg game. You are going to be chased by 
 
 ## 📜 Contract
 
-[Open in the contract builder](https://game.singh.gg/docs/project/contract/#c=vVhNb-NGDP0rhE5JoTrJrfCt3d1-ocUGyKKLouiBlmhpamlGGFJWjaL_vSBHH7aToKst0EMQ2xpyOI-Pj9T8lR0psgs-2z7kmThpKNtmP6OHb9HFE2R51lK7o8jZ9rfsTd0Egjeh65yvst_z7OhKCtk2y_IshkHX_JU5oTbbZhW3WZ55bCk9D4OnmG2_fMizLjgvnG3v82yoKeoCjsUdCwrxXZZnZfD0sSafbbN3R4onkIienbjgwXmQmqDClsAsoHRYRWyhQA87AomuqihSeb40Bw725egKCfGUJwfhSDEHOzZ0WFEOXYOnHNCXttp5ltgXujHDPsTZ3ybLsw6jOGyybfZBHSRbM519wxDiYQPf9LJsrAsu_BbofRANPRIWNZXqXFxLLNh2Cb0ilCOOTM1eP_2dz1A7z58H9Q9nYTzpT5s_-BL-x0jMzlfwA9zo-c8CvwWuw8DPcVIgoQhe0Hk11QWl2-8pkhd7EEOjdihwCr399UwgISE4p_dmAASGUp-04Ug5vPNCUb-iCBYHuJEARWgaKsTMIg0Yyxz2Rt6yZ7k1vN9xoVaRpI8edmoqiQ8p91xEIn97kdQn-2085OCktvVj-DnsegEfgP7sGvRo1Az7JXbHULkj-bW5rJysyOVlst57gl1EX9TQUYQ9ofSRoKVYWTUojOh8nk5ThLZ1whA8oEBDyAIP92eZKvHElzz_xpwTA0bSlJUJhjawzO700Vh4jbociA7rCV2vJDR5ceKI797ph9PmD06FdvHs0RWHvnvG8WSiGdOglYIUZwVo0Sc2bSCZ67pJCRaaQRf6op6tasJGamAJ_koq3vvmBJR23DulnhWO5smxAtc1WNBawOTUfTZrPtQEb2oqDmxqtW_CAB0yk1HDjuk8NmOCcyBT5H3vrdztyEWDzFAjA8KPT29DAbsmFIdRR08dlbRn4BpVlXcnaEMkrX8PwVOCoXFH440mrGrCDhvelBu5IuDrsSYmcmhpDo0hxBQaaXBH0no9C28tyGM9LUB_1ON9nZRIP6aW-VbpsOTg_t9EOBHu7tH-JW-TFi8cvlxrG-k-j8q610U7yWWLB0rcHtAL8KCPnId9DF4m0SpqjFjIyPwSW6xGI_LUnjbwEZuDGo6cML7n4HwRCRXgU-jjaKcpfjA_kVS3GZzobq1ZJq29zKshaYGNUpscpaTO22mFjGpPZYozEIM2z6JGX1FSdG03Zv6fE7zMQbrZ91bUT1rTn5TfWXd-Rm9eXlalM7fPMql8X4LYh6aZOu4oU1LH0Fc1xBBazqHnqeHiF4BNFaKTutU6QB-kpgjsWtdg1MKbSlkhAgVOMaYr97OWlTRl2rJ74_agcn-f6yJ_blQ64tsNwIcrIZx7IgyTRTqXY-1A99Ni9Zeblw38GnoYXNOkTXY0OsBLx0PtinrkufGwxT9d27fTKvSAZWnzIzbwcO3WtEECHMZfgKkIvkzMhxvFjayvfWWdLQg2t5f8XXKkssRJFNErpaWYszOR-RqUzhUHKqHvbMVLnJ4tUHpeS2t0q6fDiEKVkvPrJ8H4lL6fntHzY63SjWMfdAwsCiGqmCsvNLEzCQ1vHXJ7b2OhD_5LltBdIjky3fnynIjjuKV8hSYEpme9mgWjsCpcSdH5ai1IYbd2hu6dlm6Ut441jldGDovwxbqu1RjKZK38tJE0XJxa_RluOoUuZTOe254YeRE8Dcr6kSkbuADV4mTou1Lfl4aR85qEc51Vzs1bLL4WjV-Lad2X_xnTGdLe3WnHexN6bWrPEDWz1BN6m0ZtmVXt0bHbNeO5uwZF6WHqFInnBpjaEidQFQqDXDm8eQlLdawr_IKdejkLcSVY3MWVYOlgI3znrFXfPSfYRKJZnPLURonnOXWUTz2yvoFxF53Q1YEflyI764dxXp0AWObf5FMX-CCrtcqvFavnpZbKBl5rwa8BBehdq1NWIsqQ5p18fNW00SemRxWJcmh82-TEpbMWYBqYnCWDxcUp9Fe1aS8EZ0VtU7Qf7V1Y_wIZ8P8tOv60qjtdVt3aMpub58VGjqfKi6unPfrcCyp9vze2LWP6L-lyZ_rBEPkOW3p_pPjyxcpPIdistu9Vw5PQVtr5JZxdH9mOuQ0muhjH-UQHE0f2fnPFxdnHeN00eZgK3npNujab-vEs-T0nRFMTH1OWbjTIU8TmhZuv8eBp7LmUQj0_vJ9P8Wnp-f3vfwA) · Fingerprint `7ebf7e`
+[Open in the contract builder](https://game.singh.gg/docs/project/contract/#c=pVjfj-PGDf5XCD3tFop3963wW3J3bVM0uAX20ENR5IGWaGni0YwwpKwYQf73ghz9sL27aHx5WKxtkZyZjx8_UvNbcaTELoZi-1QW4sRTsS1-wgB_Q5dOUJRFR92OEhfb_xYfWh8JPsS-d6Epfi6Lo6spFtuiKIsUR7X5rXBCXbEtGu6KsgjYUX4ex0Cp2H73VBZ9dEG42D6WxdhSUgNO1QMLCvFDURZ1DPS1pVBsi09HSieQhIGduBjABZCWoMGOwDygdtgk7KDCADsCSa5pKFF9bloCR_tydJXEdCpzgHikVIIdG3psqITe46kEDLVZu8CShkoXZtjHtMTbFGXRYxKHvtgWXzRA9jXXJTaMMR028MMg68JqcBG3whCi6NYTYdVSrcHFdcSCXZ_Rq2I94cjk9_rp93KB2gX-Nqh_PNvGi_60-YUv4X9OxOxCAz_CnZ7_bOP3wG0c-TVOCiRUMQi6oK5qULv9nhIFsQcpevVDgVMc7G9gAokZwSW9dyMgMNT6pItHKuFTEEr6FUWwOsCdRKii91SJuSUaMdUl7I289cByb3h_4kq9EsmQAuzUVTIfcu65SkTh_iKpL_bbdMjRSWv20_ZL2A0CIQL92nsMaNSM-3XvjqFxRwq35rJxckMuL5P1ORDsEoaqhZ4S7AllSAQdpcaqQWFEF8p8mip2nROGGAAFPCELPD2eZarGE1_y_AcLTgyYSFNWZxi6yLKE00dT4XkNORIdbid0eyOhKYgTR_zwST-cNr9wLrSLZ8-uOgz9K45nF82YblopSGlRgA5DZtMGsrvazUqw0gz6OFTt4tUSemmBJYYrqfgc_Akor7h3Sj0rHM2TYwWu91jRrYDJqf9m1nxpCT60VB3Y1Grv4wg9MpNRw47pAvopwSWQKfJ-CFbuduTKIzO0yIDwz5ePsYKdj9Vh0tFTTzXtGbhFVeXdCbqYSOs_QAyUYfDuaLzRhDU-7tDzpt7IFQHf32tmIseOlq0xxJS3Rrq5I2m9nm3vVpCnelqB_qrH-z4rkX7MLfOj0mHNweP_E-FMuIdn-5ejzVq8cvjS1hbSdZ6Vde-LdpbLDg-UuT1iEOBRH7kA-xSDzKJVtZiwkon5NXbYTE4UqDtt4Cv6gzpOnDC-l-BClQgV4FMc0uSnKX6yOIlUtxmc6GqdeWatvcyrIWkbm6Q2B8pJXZbTCpnUnuq8z0gM2jyrFkNDWdG13Zj7n07wOgfpYv-won7Rmv5D-V105ycMFuVtVToL-yqTyvd1E_vo_dxxJ5mSNsWhaSHF2HEJA88NF_8C6JuYnLSd1gGGKC0lYNc5j0kLby5lhQgUOMWYrsIvWlbTnGnL7p3bg8r9Y6lG4dypdsT3G4AvV0K49EQYZ498LsfagR5nY41XWpQN_CcOMDrv8yI7mgLgZeCxdVU78dx42OGvrhu62QoDYF3b_Igenq7DmjZIhMP0CzBVMdSZ-XCnuJH1tb9aZ4uC_v6Sv2uOVJY4iyIGpbRUS3ZmMl-D0rvqQDUMvVm8xenFA2XgW2mN7ubpMKFQo-T8_kUwveTvp1f0_NqqdOPUBx0Di0KIKubKC03sQkLDW4fcIdhYGGL4jiX2l0hOTHehPifiNG4pX8HHyPSqV7NgElaFqym50NwKUtzdOkMPTks3yUfHuo93Rg7b4Zt13aoz1Nlb-Wkjabw4tcYz3HQKXctmOrc9MfIiBBqV9RNTNnABqu2TYehrfV8aJ85rEs51Vjm3LLHGWjX-Vkzbof7TmC6QDu5BO96HOGhTe4WoueWeMNg0amZWtUfHbuenc_ceRelh6pSIlwaY2xJnUBUKg1w5vHkLSw2sFmHFTqOcbfFGsLhPN4Klg43wg7NW_fCaYDOJFnEqcxslXubUST71yPoGxn1yQlcHfl6L7KwfpsU6A7DOvzmmGoQoN2tVuFWsXpdaLht4rwW_BxRgcJ1OWZkoY553yulV00aflB81JMqh6W2TM5fOWoBpYA6WHdYQpzhc1aa9EJwVtU3RYfJ38fYXyIjfdhmgr60G4jp9_jvfWcw_GK5_x44-Hym9fV_wrxhtBNkPKk1ZPxptaBLPbkVsxdL6rRrj1Ha13zrixWG6MpnNZ9KaXuarn7mnLLI1MKW1EanlPBA1FCihf-P2Zjplbt2X5ayHhc_Llm_NBX3rHdg05-czX70DWLN9t9ynkUPHNJJRLzBcrXdTE51zwJmOK6Yre9_xr1rkq3IwsSWs33jBveKzIqse-QTlvGgeG9RAFWNH2pPikP4Yyj___j8) · Fingerprint `9a9871`
 
 **Team**: Chloe Copping · **Total**: 105 / 100
 
 | Type | Item | Pts | Owner | Where | Done when | Partial |
 | --- | --- | --- | --- | --- | --- | --- |
 | Core | Global state machine | 10 |  | `src/states/` | Every transition in the game state diagram can be triggered in the game, so the victory, game over, title page, play, and the instructions for the game. | Title, play and game over work. But victory, and instructions cannot be reached. |
-| Core | Instructions | 5 |  | `src/states/InstructionsState.js` | Pressing I (for instruction) shows the instructions page containing the different controls that you you use to play the game (w a s d to move, Enter to attack (to collect the reward, fairy dust) and Esc to return back to the title screen) | Screen shows with the control, but no explanation of the game is given. |
+| Core | Instructions | 5 |  | `src/states/InstructionsState.js` | Pressing I (for instruction) shows the instructions page containing the different controls that you use to play the game (w a s d to move, Enter to attack (to collect the reward, fairy dust) and Esc to return back to the title screen) | Screen shows with the control, but no explanation of the game is given. |
 | Core | Git usage | 5 |  |  | One branch per feature merged into main, with commits on at least 10 different days. | Branches are used, but most commits are in the last week. |
 | Core | Inheritance | 10 |  | `src/entities/Entity.js, and src/entities/Pickup.js` | Entity is the player and the man fairy. Pickup is for the fairy dust pouch and the health stone. | Only entity file structure is in place. |
 | Core | Types & JSDoc | 10 |  |  | The Checks workflow passes on the final commit, every function and class has a JSDoc block, and typedefs shared by more than one file live in src/globals.d.ts. | The Checks workflow passes, but some functions or classes have no JSDoc block. |
-| Feature | Wand Attack and Fairy Dust | 10 | Chloe Copping | `src/states/player/PlayerAttackState.js, and src/states/player/FairyDustPouch.js` | Pressing Enter makes the want swing in front of the character and damages the enemy. Walking on the pouch, increases your damage by 1 and removes it from the screen. | Wand swings with damage, but the pouch is collected and does not change the the damage. |
-| Feature | Man Fairy and HealthStone | 10 | Chloe Copping | `src/entities/ManFairy.js, and src/entities/HealthStone.js` | The Man Fairy follows the player through rooms, using the a* algorithm or another similar one, every time he touches the player the health decreases by 1 (if its 0, then the player dies).  The health stone is given when the Fairy is at 0 health then, dies. You will then be given a health stone which makes your maximum health an additional 1. You will then have to kill the second enemy (there are 8 in total). | Man Fairy works and can switch rooms, but the health stone is picked up but does not change the health status. |
-| Technique | AI / pathfinding | 10 |  | `src/strategies/AStarStrategy.js` | While a fairy is still alive, this algorithm will be running non-stop. | Fairy finds the player, but never looses the player and starts wandering. |
-| Technique | Observer | 5 |  | `src/ui/HeartDisplay.js, and src/entities/Player.js` | The heart display add to to the player, and will show when the player will have a new max health. | Hearts update when having damage, but not when the max health increases. |
-| Technique | HUD & fonts | 5 |  | `src/ui/HeartDisplay.js and src/ui/DustCounter.js` | Heart and dust counter are visible when plating. The rest of the screens will not show this. | Hearts are shown, but not the DustCounter |
+| Feature | Wand Attack and Fairy Dust | 10 | Chloe Copping | `src/states/player/PlayerAttackState.js, and src/states/player/FairyDustPouch.js` | Pressing Enter makes the wand swing in front of the character and damages the enemy. Walking on the pouch, increases your damage by 1 and removes it from the screen. | Wand swings with damage, but the pouch is collected and does not change the damage. |
+| Feature | Man Fairy and HealthStone | 10 | Chloe Copping | `src/entities/ManFairy.js, and src/entities/HealthStone.js` | The Man Fairy follows the player through rooms, using the A\* algorithm or another similar one, every time he touches the player the health decreases by 1 (if it's 0, then the player dies).  The health stone is given when the Fairy is at 0 health then, dies. You will then be given a health stone which makes your maximum health an additional 1. You will then have to kill the second enemy (there are 8 in total). | Man Fairy works and can switch rooms, but the health stone is picked up but does not change the health status. |
+| Technique | AI / pathfinding | 10 |  | `src/strategies/AStarStrategy.js` | While a fairy is still alive, this algorithm will be running non-stop. | Fairy finds the player, but never loses the player and starts wandering. |
+| Technique | Observer | 5 |  | `src/ui/HeartDisplay.js, and src/entities/Player.js` | The heart display subscribes to the player, and will show when the player will have a new max health. | Hearts update when having damage, but not when the max health increases. |
+| Technique | HUD & fonts | 5 |  | `src/ui/HeartDisplay.js and src/ui/DustCounter.js` | Heart and dust counter are visible when playing. The rest of the screens will not show this. | Hearts are shown, but not the DustCounter |
 | Technique | Sprites | 5 |  | `src/assets/images/` | The player, Man Fairy, pouches and the stone will use sprites. | Player and Man Fairy are sprites, but pouch and stone are not. |
 | Technique | Animations | 5 |  | `src/entities/Player.js, and  src/entities/ManFairy.js` | The player animates when walking, attacking or when getting rewards. The Man Fairy will animate when attacking you. | Only the player has an animation. |
-| Technique | Goal structure | 5 |  | `src/ui/HeartDisplay.js and src/ui/DustCounter.js` | Hearts and dust counter are visible when playing. The rest will not show this. | Hearts are shown but the dust counter is not there. |
-| Technique | Entity state machine | 10 |  | `src/states/game/PlayState.js, VictoryState.js and GameOverState.js` | Loosing full health goes to game over state, killing all the enemies or getting rewards goes to victory state, and the play state will be when the user is still playing the general game. | Victory works, but not the Game Over state. |
+| Technique | Goal structure | 5 |  | `src/states/game/PlayState.js, VictoryState.js and GameOverState.js` | Losing full health goes to game over state, killing all the enemies goes to victory state, and the play state will be when the user is still playing the general game. | Victory works, but not the Game Over state. |
+| Technique | Entity state machine | 10 |  | `src/states/player/, and src/states/fairy/` | The player switches between idle, walking and attacking, and the Man Fairy switches between idle, chasing, attacking and dead. | Only the player has working states, and the fairy has one behaviour. |
 
 
 
@@ -68,7 +65,7 @@ stateDiagram-v2
     Title --> Instructions: I
     Instructions --> Title: Escape
     Play --> GameOver: hearts == 0
-    Play --> Victory: fairy defeated or stone collected
+    Play --> Victory: all fairies defeated
     GameOver --> Title: Enter
     Victory --> Title: Enter
 ```
@@ -108,9 +105,9 @@ stateDiagram-v2
 
 | Thing with types | Base class | Subclasses                                                                                                      | What the base class shares                        |
 | ---------------- | ---------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Pickup | `PowerUp`  | `FairyDust`, `HealthStone`, | Position, sprite, collision with the player, `collect()`  |
+| Pickup | `Pickup`  | `FairyDustPouch`, `HealthStone`, | Position, sprite, collision with the player, `collect()`  |
 | Character            | Entity          | `Player`  `ManFairy` |  Position, size, health, sprite, state machine hitbox `takeDamage()`| 
-Tile | — | — | Sprite, or blocked movements
+| Tile | — | — | Sprite, or blocked movements |
 
 ## 🧵 Wireframes
 
@@ -120,14 +117,14 @@ The font will be more whimsical, but this was the best of given options.
 
 ![Gameplay](./docs/wireframes/play.png)
 
-The level and score sit in the top corners, with the hearts next to the score, so the middle of the screen stays clear for the player and Main Fairy.
+The level and score sit in the top corners, with the hearts next to the score, so the middle of the screen stays clear for the player and Man Fairy.
 
 ## 🎨 Assets
 
 
 ### 🖼️ Images
 
-- All the player, Man Fairy, heart, weapons, pouches sprites are generated by Claude AI, more could be used, but these will be the basic ones used:
+- All the player, Man Fairy, heart, pouches sprites are generated by Claude AI, more could be used, but these will be the basic ones used:
 
 ![Player](./assets/images/player.png)
 ![Man Fairy](./assets/images/man-fairy.png)
@@ -143,7 +140,8 @@ The level and score sit in the top corners, with the hearts next to the score, s
 
 ### ✏️ Fonts
 
-- [Fabela](https://www.dafont.com/fabela.font) by Typodermic Fonts for all the text.
+- [Fabela](https://www.dafont.com/fabela.font) by Typodermic Fonts for the title text.
+- [Fabiola Thomson](https://www.dafont.com/fabiola-thomson.font) by Typodermic Fonts for all the rest of the text.
 
 ### 🔊 Sounds
 
