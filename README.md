@@ -47,7 +47,7 @@ _Breakout_ is an arcade game. The player moves a paddle along the bottom of the 
 | Core | Inheritance | 10 |  | `src/entities/Entity.js, and src/entities/Pickup.js` | Entity is the player and the man fairy. Pickup is for the fairy dust pouch and the health stone. | Only entity file structure is in place. |
 | Core | Types & JSDoc | 10 |  |  | The Checks workflow passes on the final commit, every function and class has a JSDoc block, and typedefs shared by more than one file live in src/globals.d.ts. | The Checks workflow passes, but some functions or classes have no JSDoc block. |
 | Feature | Wand Attack and Fairy Dust | 10 | Chloe Copping | `src/states/player/PlayerAttackState.js, and src/states/player/FairyDustPouch.js` | Pressing Enter makes the want swing in front of the character and damages the enemy. Walking on the pouch, increases your damage by 1 and removes it from the screen. | Wand swings with damage, but the pouch is collected and does not change the the damage. |
-| Feature | Man Fairy and HealthStone | 10 | Chloe Copping | `src/entities/ManFairy.js, and src/entities/HealthStone.js` | The Man Fairy follows the player through rooms, using the a* algorithm or another similar one, every time he touches the player the health decreases by 1 (if its 0, then the player dies).  The health stone is given when the Fairy is at 0 health then, dies. You will then be given a health stone which makes your maximum health an additional 1. You will then have to kill the second enemy (there are 8 in total). | Man Fairy works and can switch rooms, but the health stone is picked up but does not change the health status. |
+| Feature | Man Fairy and HealthStone | 10 | Chloe Copping | `src/entities/ManFairy.js, and src/entities/HealthStone.js` | The Man Fairy follows the player through the forest, using the a* algorithm or another similar one, every time he touches the player the health decreases by 1 (if its 0, then the player dies).  The health stone is given when the Fairy is at 0 health then, dies. You will then be given a health stone which makes your maximum health an additional 1. You will then have to kill the second enemy (there are 8 in total). | Man Fairy works, but the health stone is picked up but does not change the health status. |
 | Technique | AI / pathfinding | 10 |  | `src/strategies/AStarStrategy.js` | While a fairy is still alive, this algorithm will be running non-stop. | Fairy finds the player, but never looses the player and starts wandering. |
 | Technique | Observer | 5 |  | `src/ui/HeartDisplay.js, and src/entities/Player.js` | The heart display add to to the player, and will show when the player will have a new max health. | Hearts update when having damage, but not when the max health increases. |
 | Technique | HUD & fonts | 5 |  |  |  |  |
@@ -91,16 +91,13 @@ Tile | — | — | Sprite, or blocked movements
 
 ## 🧵 Wireframes
 
-> [!note]
-> These are screenshots because Breakout already exists. **Yours won't look like this**: your game doesn't exist yet, so a rough sketch on paper or in [Excalidraw](https://excalidraw.com/) is exactly what I expect. Boxes and labels are fine.
-
 ![Title screen](./docs/wireframes/title.png)
 
-The title screen spells the name out in bricks, so the player sees the game's main object before they start. `w` and `s` move between the options, and `Enter` picks one.
+The font will be more whimsical, but this was the best of given options.
 
 ![Gameplay](./docs/wireframes/play.png)
 
-The level and score sit in the top corners, with the hearts next to the score, so the middle of the screen stays clear for the ball and the falling power-ups.
+The level and score sit in the top corners, with the hearts next to the score, so the middle of the screen stays clear for the player and Main Fairy.
 
 ## 🎨 Assets
 
