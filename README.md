@@ -31,7 +31,7 @@ Using Matter.js? Uncomment its `<script>` tag in `index.html` and the build will
 
 ## ✒️ Pitch
 
-_Breakout_ is an arcade game. The player moves a paddle along the bottom of the screen with `a` and `d` and bounces a ball into a wall of bricks, pressing `Enter` to serve. Breaking bricks earns points and sometimes drops a power-up to catch. The player wins a level by breaking every brick and loses a heart each time the ball falls past the paddle. The best scores are saved.
+This game is going to be a fantasy type rpg game. You are going to be chased by an evil man fairy that is trying to kill you because you stole his wand. The controls are going to use “w a s d” to move, and to attack with your wand you press “Enter”. You will have pouches hidden around the map that you can use to collect fairy dust, this will allow you to increase your damage to your opponent. As well, after you kill the fairy you will be given a stone that will increase your health allowance (3 hearts → 4 hearts).
 
 ## 📜 Contract
 
