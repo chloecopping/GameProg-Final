@@ -61,25 +61,23 @@ _Breakout_ is an arcade game. The player moves a paddle along the bottom of the 
 
 This contract doesn't include **Entity state machine**, so only the game states need a diagram.
 
+### Game States 
 ```mermaid
-stateDiagram-v2
-    [*] --> Title
-    Title --> PaddleSelect: Enter on Start
-    Title --> HighScores: Enter on High Scores
-    Title --> Instructions: Enter on Instructions
+[*] --> Title
+    Title --> Play: Enter
+    Title --> Instructions: I
     Instructions --> Title: Escape
-    HighScores --> Title: Escape
-    PaddleSelect --> Title: Escape
-    PaddleSelect --> Serve: Enter
-    Serve --> Play: Enter
-    Play --> Serve: ball falls, hearts left
-    Play --> GameOver: ball falls, no hearts left
-    Play --> Victory: every brick broken
-    Victory --> Serve: Enter for the next level
-    GameOver --> EnterHighScore: score is in the top 10
-    GameOver --> Title: Enter, score isn't in the top 10
-    EnterHighScore --> HighScores: Enter
+    Play --> GameOver: hearts == 0
+    Play --> Victory: fairy defeated + stone collected 
+    GameOver --> Title: Enter
+    Victory --> Title: Enter
 ```
+### Entity States 
+
+### Man Fairy States
+
+
+
 
 ## 🗺️ Types Table
 
