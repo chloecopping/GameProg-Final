@@ -85,8 +85,9 @@ stateDiagram-v2
 
 | Thing with types | Base class | Subclasses                                                                                                      | What the base class shares                        |
 | ---------------- | ---------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Power-up         | `PowerUp`  | `MultiBallPowerUp`, `KeyPowerUp`, `ShootingPowerUp`, `SpeedUpPowerUp`, `SpeedDownPowerUp`, `ThroughBallPowerUp` | Position, sprite, falling, collision, `collect()` |
-| Brick            | —          | — (tier, colour, and being locked are just data)                                                                | —                                                 |
+| Power-up         | `PowerUp`  | `FairyDust`, `HealthStone`, | Position, sprite, collision with the player, `collect()`  |
+| Character            | Entity          | `Player`  `ManFairy` |  Position, size, health, sprite, state machine hitbox `takeDamage()`| 
+Tile | — | — | Sprite, or blocked movements
 
 ## 🧵 Wireframes
 
