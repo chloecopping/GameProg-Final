@@ -63,12 +63,13 @@ This contract doesn't include **Entity state machine**, so only the game states 
 
 ### Game States 
 ```mermaid
-[*] --> Title
+stateDiagram-v2
+    [*] --> Title
     Title --> Play: Enter
     Title --> Instructions: I
     Instructions --> Title: Escape
     Play --> GameOver: hearts == 0
-    Play --> Victory: fairy defeated + stone collected 
+    Play --> Victory: fairy defeated and stone collected
     GameOver --> Title: Enter
     Victory --> Title: Enter
 ```
