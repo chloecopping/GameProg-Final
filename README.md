@@ -73,12 +73,36 @@ stateDiagram-v2
     GameOver --> Title: Enter
     Victory --> Title: Enter
 ```
-### Entity States 
+### Player States 
 
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Walking: W A S D pressed
+    Walking --> Idle: no movement key pressed
+    Idle --> Attacking: Enter
+    Walking --> Attacking: Enter
+    Attacking --> Idle: swing animation ends
+    Idle --> Dead: hearts == 0
+    Walking --> Dead: hearts == 0
+    Attacking --> Dead: hearts == 0
+    Dead --> [*]
+```
 
 ### Man Fairy States
 
-
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Chasing: player within chase range
+    Chasing --> Idle: player out of range
+    Chasing --> Attacking: player within attack range
+    Attacking --> Chasing: attack ends and player moved away
+    Idle --> Dead: health == 0
+    Chasing --> Dead: health == 0
+    Attacking --> Dead: health == 0
+    Dead --> [*]
+```
 
 
 ## 🗺️ Types Table
