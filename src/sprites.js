@@ -1,0 +1,46 @@
+// Where the field's tiles and props sit on their sprite sheets.
+
+import Graphic from "@lib/Graphic.js";
+import Sprite from "@lib/Sprite.js";
+import { TILE_SIZE } from "./config.js";
+
+/**
+ * Plain grass tiles on the grassland sheet (10 x 10 grid of 16 pixel tiles),
+ * and a few decorated ones sprinkled among them.
+ */
+export const grassTiles = {
+	plain: [4, 5, 14, 15, 24, 34, 44, 54, 64],
+	decorated: [0, 1, 10, 11, 20, 21, 27, 39, 47, 51],
+};
+
+/**
+ * Returns the sprite for a tile on the 10 x 10 grassland grass sheet.
+ *
+ * @param {Graphic} sheet Grass sheet.
+ * @param {number} index Tile index, counted left to right, top to bottom.
+ * @returns {Sprite} The tile's sprite.
+ */
+export function getGrassSprite(sheet, index) {
+	return new Sprite(
+		sheet,
+		(index % 10) * TILE_SIZE,
+		Math.floor(index / 10) * TILE_SIZE,
+		TILE_SIZE,
+		TILE_SIZE,
+	);
+}
+
+/**
+ * Props on the grassland props sheet. `columns` x `rows` is the solid
+ * footprint in tiles, centred under the prop's base.
+ *
+ * @type {Record<PropType, PropSpriteDefinition>}
+ */
+export const propSprites = {
+	tree: { x: 5, y: 6, width: 70, height: 88, columns: 2, rows: 1 },
+	bush: { x: 136, y: 68, width: 30, height: 26, columns: 2, rows: 1 },
+	barrel: { x: 88, y: 4, width: 19, height: 24, columns: 1, rows: 1 },
+	fence: { x: 129, y: 7, width: 31, height: 19, columns: 2, rows: 1 },
+	sign: { x: 89, y: 40, width: 24, height: 51, columns: 1, rows: 1 },
+	post: { x: 139, y: 41, width: 8, height: 19, columns: 1, rows: 1 },
+};

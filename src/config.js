@@ -1,9 +1,17 @@
-// The fixed logical resolution of the game. Pick it based on the size of your assets.
+// The fixed logical resolution of the game. The grass tiles are 16 x 16 and
+// the wizard is about 85 pixels tall, so 640 x 360 fits a 40 x 21 tile field
+// under a 24 pixel HUD bar.
 export const CANVAS_WIDTH = 640;
 export const CANVAS_HEIGHT = 360;
 
 // Set to true for pixel-art games so sprites stay crisp when the canvas scales.
-export const PIXEL_ART = false;
+export const PIXEL_ART = true;
 
 // Press this key in game to show or hide the debug panel.
 export const DEBUG_TOGGLE_KEY = "Q";
+
+// Field layout.
+export const TILE_SIZE = 16;
+export const HUD_HEIGHT = 24;
+export const ROOM_COLUMNS = CANVAS_WIDTH / TILE_SIZE;
+export const ROOM_ROWS = Math.floor((CANVAS_HEIGHT - HUD_HEIGHT) / TILE_SIZE);
