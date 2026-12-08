@@ -13,8 +13,13 @@ export const DEBUG_TOGGLE_KEY = "Q";
 // Field layout.
 export const TILE_SIZE = 16;
 export const HUD_HEIGHT = 24;
+// Grass strip above the field, so the 88 pixel tall trees on the top row
+// fit on screen instead of being cut off.
+export const FIELD_TOP = 80;
 export const ROOM_COLUMNS = CANVAS_WIDTH / TILE_SIZE;
-export const ROOM_ROWS = Math.floor((CANVAS_HEIGHT - HUD_HEIGHT) / TILE_SIZE);
+export const ROOM_ROWS = Math.floor(
+	(CANVAS_HEIGHT - HUD_HEIGHT - FIELD_TOP) / TILE_SIZE,
+);
 
 // Player (the wizard).
 export const PLAYER_SPEED = 90;
@@ -25,6 +30,7 @@ export const PLAYER_WAND_ACTIVE_END = 0.49;
 export const PLAYER_WAND_REACH = 44;
 export const PLAYER_SPAWN_COLUMN = 5;
 export const PLAYER_SPAWN_ROW = 10;
+export const PLAYER_DAMAGE_COOLDOWN = 0.5;
 
 // Enemies.
 export const ENEMY_KNOCKBACK_DISTANCE = 16;

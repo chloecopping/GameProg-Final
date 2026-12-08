@@ -84,6 +84,7 @@ declare global {
 		readonly Idle: "idle";
 		readonly Walking: "walking";
 		readonly Attacking: "attacking";
+		readonly Death: "death";
 	};
 
 	/** One frame's rectangle on a sprite sheet, used by Sprite.loadByConfig(). */

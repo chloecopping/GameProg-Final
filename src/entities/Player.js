@@ -1,8 +1,9 @@
 import Input from "@lib/Input.js";
 import StateMachine from "@lib/StateMachine.js";
-import { PLAYER_SPEED } from "@src/config.js";
+import { PLAYER_DAMAGE_COOLDOWN, PLAYER_SPEED } from "@src/config.js";
 import { Direction, PlayerStateName } from "@src/enums.js";
 import PlayerAttackState from "@src/states/player/PlayerAttackState.js";
+import PlayerDeathState from "@src/states/player/PlayerDeathState.js";
 import PlayerIdleState from "@src/states/player/PlayerIdleState.js";
 import PlayerState from "@src/states/player/PlayerState.js";
 import PlayerWalkingState from "@src/states/player/PlayerWalkingState.js";
@@ -21,6 +22,13 @@ export default class Player extends Entity {
 
 	/** @type {StateMachine} */
 	stateMachine;
+
+	observers = new Set();
+
+	maxHealth = 6;
+	health = 6;
+
+	damageCooldown = 0; // seconds remaining until the wizard can take damage again
 
 	/**
 	 * @param {GameServices} services Browser and game services.
@@ -45,6 +53,10 @@ export default class Player extends Entity {
 			PlayerStateName.Attacking,
 			new PlayerAttackState(services, this),
 		);
+		this.stateMachine.add(
+			PlayerStateName.Death,
+			new PlayerDeathState(services, this),
+		);
 		this.setFacing(Direction.Right);
 		this.stateMachine.change(PlayerStateName.Idle);
 	}
@@ -56,7 +68,59 @@ export default class Player extends Entity {
 	 * @returns {void}
 	 */
 	update(dt) {
+		// Count down the invulnerability window, so the wizard can be hurt again.
+		this.damageCooldown = Math.max(0, this.damageCooldown - dt);
 		this.stateMachine.update(dt);
+	}
+
+	/**
+	 * Takes damage from an attack.
+	 * @param {*} amount The amount of damage to take.
+	 * @param {*} _sourcePosition The position of the attack's source (unused for now, kept for knockback later).
+	 * @returns {void}
+	 */
+	takeDamage(amount, _sourcePosition) {
+		if (this.isDead || this.damageCooldown > 0) return;
+
+		this.health = Math.max(0, this.health - amount);
+		this.damageCooldown = PLAYER_DAMAGE_COOLDOWN; // so one touch isn't 60 hits a second
+		this.notify({ type: "health", value: this.health, max: this.maxHealth }); // updates the hearts
+
+		// Like Zelda: the death state plays the animation, then shows Game Over.
+		if (this.health === 0) {
+			this.stateMachine.change(PlayerStateName.Death);
+		}
+	}
+
+	/** @returns {boolean} Whether the wizard has run out of health. */
+	get isDead() {
+		return this.health === 0;
+	}
+
+	/**
+	 * Subscribes an observer to wizard events.
+	 * @param {*} observer a wizard observer to subscribe
+	 */
+	subscribe(observer) {
+		this.observers.add(observer);
+	}
+
+	/**
+	 *  Unsubscribes an observer from wizard events.
+	 * @param {*} observer a  wizard observer to unsubscribe
+	 */
+	unsubscribe(observer) {
+		this.observers.delete(observer);
+	}
+
+	/**
+	 *  Notifies all observers of a wizard event, such as a health change.
+	 * @param {*} notification a notification object to send to observers
+	 */
+	notify(notification) {
+		for (const observer of this.observers) {
+			observer.update(notification);
+		}
 	}
 
 	/** @returns {PlayerState} The active state, which answers for the wizard's actions. */
