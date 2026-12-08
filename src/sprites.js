@@ -80,3 +80,45 @@ export const propSprites = {
 	sign: { x: 89, y: 40, width: 24, height: 51, columns: 1, rows: 1 },
 	post: { x: 139, y: 41, width: 8, height: 19, columns: 1, rows: 1 },
 };
+
+/** One fairy cell on the packed fairy sheets: 224 x 80, five per row. */
+const FAIRY_CELL_WIDTH = 224;
+const FAIRY_CELL_HEIGHT = 80;
+
+/**
+ * Returns the frame rectangles of one row of a packed fairy sheet.
+ *
+ * @param {number} row Row index: 0 idle, 1 fly, 2 attack, 3 hurt, 4 die.
+ * @param {number} count How many frames to take from the row.
+ * @returns {SpriteFrameDefinition[]} Frame rectangles, left to right.
+ */
+function fairyRow(row, count) {
+	return Array.from({ length: count }, (_, i) => ({
+		x: i * FAIRY_CELL_WIDTH,
+		y: row * FAIRY_CELL_HEIGHT,
+		width: FAIRY_CELL_WIDTH,
+		height: FAIRY_CELL_HEIGHT,
+	}));
+}
+
+/**
+ * Enemy frames, used by the Zelda enemy code. The ManFairy entries point at
+ * the fairy sheet's fly row as a placeholder.
+ */
+export const enemySprites = {
+	manFairy: {
+		walk: fairyRow(1, 4),
+		fly: fairyRow(1, 4),
+		attack: fairyRow(2, 4),
+		hurt: fairyRow(3, 4),
+		die: fairyRow(4, 5),
+	},
+};
+
+/**
+ * Item frames used by the Zelda enemy code. `explode` is the death
+ * animation; it points at the fairy sheet's die row as a placeholder.
+ */
+export const itemSprites = {
+	explode: fairyRow(4, 5),
+};

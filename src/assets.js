@@ -125,6 +125,21 @@ export const soundDefinitions = [
 		volume: 0.3,
 		loop: true,
 	},
+	// Enemy sounds: add your own files at these paths.
+	{
+		name: SoundName.EnemyHit,
+		path: "./assets/sounds/enemy-hit.wav",
+		size: 1,
+		volume: 0.35,
+		loop: false,
+	},
+	{
+		name: SoundName.EnemyKill,
+		path: "./assets/sounds/enemy-kill.wav",
+		size: 1,
+		volume: 0.35,
+		loop: false,
+	},
 ];
 
 /**
