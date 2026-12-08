@@ -31,6 +31,14 @@ export const ImageName = {
 
 export const SoundName = {
 	Music: "music",
+	EnemyHit: "enemy-hit",
+	EnemyKill: "enemy-kill",
+};
+
+/** @type {EnemyStates} */
+export const EnemyStateName = {
+	Move: "move",
+	Death: "death",
 };
 
 /** @type {Directions} */

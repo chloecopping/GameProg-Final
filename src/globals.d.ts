@@ -2,13 +2,56 @@
 // shares one definition. A typedef only one file uses can stay in that file.
 
 import type SpriteClass from "@lib/Sprite.js";
+import type VectorValue from "@lib/Vector.js";
 import type PlayerEntity from "./entities/Player.js";
+import type EnemyEntity from "./objects/Enemy.js";
+import type ManFairyEntity from "./objects/ManFairy.js";
 import type RoomObject from "./objects/Room.js";
+import type MovementStrategyEntity from "./strategies/MovementStrategy.js";
 
 declare global {
 	// Runtime class aliases used by JSDoc across the game.
 	type Player = PlayerEntity;
 	type Room = RoomObject;
+	type Enemy = EnemyEntity;
+	type ManFairy = ManFairyEntity;
+	type MovementStrategy = MovementStrategyEntity;
+	type Vector = VectorValue;
+	type TileSprite = SpriteClass;
+
+	type EnemyStates = {
+		readonly Move: "move";
+		readonly Death: "death";
+	};
+
+	/** Every movement strategy name the strategy dictionary knows. */
+	type MovementStrategyName = "stand" | "wander" | "aStar";
+
+	/** Every enemy type that can be spawned. */
+	type EnemyType = "manFairy";
+
+	type EnemySpawnDefinition = {
+		readonly tileIndex: number;
+		readonly type: EnemyType;
+		readonly health?: number;
+		readonly speed?: number;
+		readonly contactDamage?: number;
+		readonly movement?: MovementStrategyName;
+	};
+
+	type EnemyDefinition = {
+		readonly health: number;
+		readonly speed: number;
+		readonly contactDamage: number;
+		/** Default movement strategy. Without one, the enemy stands still. */
+		readonly movement?: MovementStrategyName;
+		/** Chance to drop a pickup when defeated, from 0 to 1. */
+		readonly dropChance: number;
+	};
+
+	type ManFairyDefinition = EnemyDefinition & {
+		readonly movement: MovementStrategyName;
+	};
 
 	/**
 	 * One animation frame, with the point inside it (anchorX, anchorY) that
@@ -30,6 +73,12 @@ declare global {
 
 	/** One of the four directions an entity can face or move. */
 	type Facing = Directions[keyof Directions];
+
+	/** A tile on the room grid. */
+	type GridCell = {
+		readonly column: number;
+		readonly row: number;
+	};
 
 	type PlayerStates = {
 		readonly Idle: "idle";
