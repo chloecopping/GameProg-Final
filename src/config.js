@@ -15,3 +15,13 @@ export const TILE_SIZE = 16;
 export const HUD_HEIGHT = 24;
 export const ROOM_COLUMNS = CANVAS_WIDTH / TILE_SIZE;
 export const ROOM_ROWS = Math.floor((CANVAS_HEIGHT - HUD_HEIGHT) / TILE_SIZE);
+
+// Player (the wizard).
+export const PLAYER_SPEED = 90;
+export const PLAYER_WAND_DAMAGE = 1;
+export const PLAYER_WAND_DURATION = 0.56;
+export const PLAYER_WAND_ACTIVE_START = 0.21;
+export const PLAYER_WAND_ACTIVE_END = 0.49;
+export const PLAYER_WAND_REACH = 44;
+export const PLAYER_SPAWN_COLUMN = 5;
+export const PLAYER_SPAWN_ROW = 10;
