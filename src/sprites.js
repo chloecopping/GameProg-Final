@@ -1,8 +1,44 @@
-// Where the field's tiles and props sit on their sprite sheets.
+// Where the wizard's frames and the field's tiles and props sit on their
+// sprite sheets.
 
 import Graphic from "@lib/Graphic.js";
 import Sprite from "@lib/Sprite.js";
 import { TILE_SIZE } from "./config.js";
+
+/** Width and height of one Wizard Pack frame. */
+const WIZARD_FRAME_WIDTH = 231;
+const WIZARD_FRAME_HEIGHT = 190;
+
+/** Point inside a wizard frame that sits between his feet. */
+const WIZARD_ANCHOR_X = 110;
+const WIZARD_ANCHOR_Y = 141;
+
+/**
+ * Builds feet-anchored frames from a single-row Wizard Pack sheet.
+ *
+ * @param {Graphic} sheet Wizard sheet.
+ * @returns {ActorFrame[]} One frame per 231 pixel column.
+ */
+export function loadWizardFrames(sheet) {
+	const count = Math.round(sheet.width / WIZARD_FRAME_WIDTH);
+	const frames = [];
+
+	for (let i = 0; i < count; i++) {
+		frames.push({
+			sprite: new Sprite(
+				sheet,
+				i * WIZARD_FRAME_WIDTH,
+				0,
+				WIZARD_FRAME_WIDTH,
+				WIZARD_FRAME_HEIGHT,
+			),
+			anchorX: WIZARD_ANCHOR_X,
+			anchorY: WIZARD_ANCHOR_Y,
+		});
+	}
+
+	return frames;
+}
 
 /**
  * Plain grass tiles on the grassland sheet (10 x 10 grid of 16 pixel tiles),
