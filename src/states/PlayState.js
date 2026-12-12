@@ -9,6 +9,7 @@ import Player from "@src/entities/Player.js";
 import Prop from "@src/objects/Prop.js";
 import Room from "@src/objects/Room.js";
 import { renderCollisionDebug } from "@src/roomCollision.js";
+import ManFairy from "@src/objects/ManFairy.js";
 
 /**
  * Runs the game itself: the grass field and the wizard. The field and wizard
@@ -22,6 +23,8 @@ export default class PlayState extends State {
 
 	/** @type {Player} */
 	player;
+	/** @type {ManFairy[]} Enemies that are alive in the current field. */
+	enemies = [];
 
 	/**
 	 * @param {GameServices} game Browser and game services.
@@ -44,6 +47,14 @@ export default class PlayState extends State {
 		this.player = this.createPlayer();
 		this.watchDebugValues();
 		this.game.music.play(musicTracks.field);
+
+		this.enemies = [
+			new ManFairy(this.game, this.room, this.player, {
+				tileIndex: 10 * 40 + 34, // row 10, column 34 (40 columns per row)
+				type: "manFairy",
+				speed: 65,
+			}),
+		];
 	}
 
 	/** Stops the music and this game's debug values. @returns {void} */
@@ -91,6 +102,10 @@ export default class PlayState extends State {
 		}
 
 		this.player.update(dt);
+
+		for (const enemy of this.enemies) {
+			enemy.update(dt);
+		}
 	}
 
 	/**
@@ -106,8 +121,8 @@ export default class PlayState extends State {
 			renderCollisionDebug(context, this.room);
 		}
 
-		/** @type {(Player | Prop)[]} */
-		const drawables = [...this.room.props, this.player];
+		/** @type {(Player | Prop | ManFairy)[]} */
+		const drawables = [...this.room.props, ...this.enemies, this.player];
 
 		drawables.sort((first, second) => first.sortY - second.sortY);
 

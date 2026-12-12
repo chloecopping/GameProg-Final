@@ -25,3 +25,8 @@ export const PLAYER_WAND_ACTIVE_END = 0.49;
 export const PLAYER_WAND_REACH = 44;
 export const PLAYER_SPAWN_COLUMN = 5;
 export const PLAYER_SPAWN_ROW = 10;
+
+// Enemies.
+export const ENEMY_KNOCKBACK_DISTANCE = 16;
+export const ENEMY_KNOCKBACK_DURATION = 0.2;
+export const DETECT_RANGE = 200;
