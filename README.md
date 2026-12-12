@@ -167,8 +167,19 @@ Video shared with Vik in Teams on _date_. Our itch.io page is _link_.
 
 What our playtesters told us:
 
--
+- Movement felt good. Four of five testers said the controls were responsive, sharp and intuitive.
+- Players didn't know what the goal was. Three testers said there were no instructions and they weren't sure what they were supposed to do.
+- The wand attack doesn't damage the Man Fairy yet, so there was no way to fight back. This was the thing most testers wanted to see.
+- The player feels slow and it's hard to outrun the fairy. His contact damage hits again right away because there are no "invincibility" frames to allow the player to have a chance to escape.
+- Testers liked the fairy's chase and the death animation.
+- Testers wanted enemies with different attacks, and looked forward to the fairy dust damage boost.
+- Two testers called the HealthStone the riskiest item and said it doesn't change gameplay much.
 
 What we're changing because of it:
 
--
+- **Wand attack:** finishing the Enter attack so it damages the Man Fairy, since fighting back is the core of the game.
+- **Instructions and goal:** making the Instructions screen reachable with I from the title, and adding a line that explains the goal (defeat every Man Fairy without losing all your hearts).
+- **Invincibility frames:** after the player takes a hit, they can't be hurt again for a short moment, so one touch doesn't drain all the hearts at "once".
+- **Player speed:** raising the walking speed a little so the player can get away from the fairy.
+- **Man Fairy attacks:** instead of only contact damage, the Man Fairy gets a real attack in his Attacking state, which testers asked for.
+- **Cutting the HealthStone:** dropping it, as testers suggested, to make room for the fairy's attacks and keep the scope finishable (to make sure I can finish in time, but still make the game fun 🙂 )
