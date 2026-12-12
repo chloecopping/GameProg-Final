@@ -121,4 +121,11 @@ export const enemySprites = {
  */
 export const itemSprites = {
 	explode: fairyRow(4, 5),
+	hearts: {
+		hud: [
+			{ x: 48, y: 0, width: 16, height: 16 }, // empty
+			{ x: 32, y: 0, width: 16, height: 16 }, // half
+			{ x: 16, y: 0, width: 16, height: 16 }, // full
+		],
+	},
 };

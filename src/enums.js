@@ -54,4 +54,5 @@ export const PlayerStateName = {
 	Idle: "idle",
 	Walking: "walking",
 	Attacking: "attacking",
+	Death: "death",
 };

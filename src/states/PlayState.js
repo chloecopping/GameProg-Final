@@ -1,3 +1,4 @@
+import { isAABBCollision } from "@lib/Collision.js";
 import State from "@lib/State.js";
 import { musicTracks } from "@src/assets.js";
 import {
@@ -6,10 +7,11 @@ import {
 	PLAYER_SPAWN_ROW,
 } from "@src/config.js";
 import Player from "@src/entities/Player.js";
+import ManFairy from "@src/objects/ManFairy.js";
 import Prop from "@src/objects/Prop.js";
 import Room from "@src/objects/Room.js";
 import { renderCollisionDebug } from "@src/roomCollision.js";
-import ManFairy from "@src/objects/ManFairy.js";
+import UserInterface from "@src/services/UserInterface.js";
 
 /**
  * Runs the game itself: the grass field and the wizard. The field and wizard
@@ -26,6 +28,9 @@ export default class PlayState extends State {
 	/** @type {ManFairy[]} Enemies that are alive in the current field. */
 	enemies = [];
 
+	/** @type {UserInterface} */
+	userInterface;
+
 	/**
 	 * @param {GameServices} game Browser and game services.
 	 */
@@ -33,6 +38,26 @@ export default class PlayState extends State {
 		super(game);
 		this.room = new Room(game);
 		this.player = this.createPlayer();
+		this.userInterface = new UserInterface(game, this.player);
+	}
+
+	/**
+	 * Checks if the wizard is colliding with any enemies, and if so, damages the wizard and confirms the hit on the enemy.
+	 *
+	 * @returns {void}
+	 */
+	checkEnemyCollisions() {
+		for (const enemy of this.enemies) {
+			const enemyHitbox = enemy.state.getHitbox();
+
+			if (
+				enemyHitbox &&
+				isAABBCollision(enemyHitbox, this.player.getHurtbox())
+			) {
+				this.player.takeDamage(enemy.contactDamage, enemy.position);
+				enemy.state.confirmHit();
+			}
+		}
 	}
 
 	/**
@@ -45,12 +70,14 @@ export default class PlayState extends State {
 		super.enter(props);
 		this.room = new Room(this.game);
 		this.player = this.createPlayer();
+		this.userInterface = new UserInterface(this.game, this.player);
+		this.player.subscribe(this.userInterface);
 		this.watchDebugValues();
 		this.game.music.play(musicTracks.field);
 
 		this.enemies = [
 			new ManFairy(this.game, this.room, this.player, {
-				tileIndex: 10 * 40 + 34, // row 10, column 34 (40 columns per row)
+				tileIndex: 10 * 40 + 34,
 				type: "manFairy",
 				speed: 65,
 			}),
@@ -106,6 +133,8 @@ export default class PlayState extends State {
 		for (const enemy of this.enemies) {
 			enemy.update(dt);
 		}
+
+		this.checkEnemyCollisions();
 	}
 
 	/**
@@ -122,12 +151,24 @@ export default class PlayState extends State {
 		}
 
 		/** @type {(Player | Prop | ManFairy)[]} */
-		const drawables = [...this.room.props, ...this.enemies, this.player];
+		const drawables = [...this.room.props, ...this.enemies];
+
+		// A dead wizard is drawn last, after the HUD, so the death state's
+		// white fade covers everything else.
+		if (!this.player.isDead) {
+			drawables.push(this.player);
+		}
 
 		drawables.sort((first, second) => first.sortY - second.sortY);
 
 		for (const drawable of drawables) {
 			drawable.render(context);
+		}
+
+		this.userInterface.render(context);
+
+		if (this.player.isDead) {
+			this.player.render(context);
 		}
 	}
 }

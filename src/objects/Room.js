@@ -1,6 +1,6 @@
 import Sprite from "@lib/Sprite.js";
 import Vector from "@lib/Vector.js";
-import { HUD_HEIGHT, ROOM_COLUMNS, ROOM_ROWS, TILE_SIZE } from "@src/config.js";
+import { FIELD_TOP, ROOM_COLUMNS, ROOM_ROWS, TILE_SIZE } from "@src/config.js";
 import { ImageName } from "@src/enums.js";
 import { getGrassSprite, grassTiles, propSprites } from "@src/sprites.js";
 import Prop from "./Prop.js";
@@ -27,9 +27,9 @@ const FIELD_PROPS = [
 	// Obstacles to path around.
 	{ type: "tree", column: 12, row: 6 },
 	{ type: "tree", column: 26, row: 5 },
-	{ type: "tree", column: 18, row: 15 },
-	{ type: "tree", column: 31, row: 16 },
-	{ type: "tree", column: 8, row: 17 },
+	{ type: "tree", column: 18, row: 13 },
+	{ type: "tree", column: 33, row: 6 },
+	{ type: "tree", column: 8, row: 13 },
 	{ type: "bush", column: 20, row: 9 },
 	{ type: "bush", column: 22, row: 9 },
 	{ type: "barrel", column: 14, row: 12 },
@@ -46,11 +46,17 @@ const FIELD_PROPS = [
  * tiles, the props standing on it, and which tiles are solid.
  */
 export default class Room {
-	/** Canvas position of the room's top-left corner, below the HUD. */
-	position = new Vector(0, HUD_HEIGHT);
+	/**
+	 * Canvas position of the room's top-left corner: below the strip the top
+	 * trees stick up into, and above the HUD.
+	 */
+	position = new Vector(0, FIELD_TOP);
 
 	/** @type {Sprite[]} Ground sprite for each tile, row by row. */
 	ground = [];
+
+	/** @type {Sprite[]} Grass for the strip above the field, row by row. */
+	backdrop = [];
 
 	/** @type {Uint8Array} 1 where a tile blocks movement. */
 	solid = new Uint8Array(ROOM_COLUMNS * ROOM_ROWS);
@@ -71,6 +77,14 @@ export default class Room {
 			const index = pool[Math.floor(random() * pool.length)];
 
 			this.ground.push(getGrassSprite(grass, index));
+		}
+
+		for (let i = 0; i < ROOM_COLUMNS * (FIELD_TOP / TILE_SIZE); i++) {
+			const pool = grassTiles.plain;
+
+			this.backdrop.push(
+				getGrassSprite(grass, pool[Math.floor(random() * pool.length)]),
+			);
 		}
 
 		for (const definition of FIELD_PROPS) {
@@ -113,12 +127,21 @@ export default class Room {
 	}
 
 	/**
-	 * Draws the ground tiles. Props are drawn with the actors.
+	 * Draws the grass strip above the field, then the ground tiles. Props are
+	 * drawn with the actors.
 	 *
 	 * @param {CanvasRenderingContext2D} context Rendering context.
 	 * @returns {void}
 	 */
 	render(context) {
+		this.backdrop.forEach((sprite, i) => {
+			sprite.render(
+				context,
+				(i % ROOM_COLUMNS) * TILE_SIZE,
+				Math.floor(i / ROOM_COLUMNS) * TILE_SIZE,
+			);
+		});
+
 		for (let row = 0; row < ROOM_ROWS; row++) {
 			for (let column = 0; column < ROOM_COLUMNS; column++) {
 				this.ground[row * ROOM_COLUMNS + column].render(

@@ -1,0 +1,78 @@
+import Sprite from "@lib/Sprite.js";
+import { ImageName } from "@src/enums.js";
+import { CANVAS_HEIGHT, CANVAS_WIDTH, HUD_HEIGHT } from "../config.js";
+import { itemSprites } from "../sprites.js";
+
+/** The HUD is the strip at the bottom of the screen, below the room. */
+const HUD_Y = CANVAS_HEIGHT - HUD_HEIGHT;
+
+export default class UserInterface {
+	health;
+	maxHealth;
+	heartSprites;
+
+	/**
+	 * Creates a new UserInterface.
+	 * @param {*} services access to game services, including images
+	 * @param {*} player the player object to observe for changes in health
+	 * @param {*} player
+	 */
+	constructor(services, player) {
+		const sprites = Sprite.loadByConfig(services.images.get(ImageName.Items), {
+			hearts: itemSprites.hearts.hud,
+		});
+		const heartSprites = sprites.hearts;
+
+		if (!heartSprites || heartSprites.length < 3) {
+			throw new Error("The HUD needs empty, half, and full heart sprites.");
+		}
+
+		// Copies the starting values once; after that it only hears about changes.
+		this.health = player.health;
+		this.maxHealth = player.maxHealth;
+		this.heartSprites = heartSprites;
+	}
+
+	/** Called by Player.notify() whenever a value changes. */
+	/**
+	 * Updates the user interface based on the notification.
+	 * @param {*} notification a notification object containing the type of change and the new value
+	 */
+	update(notification) {
+		switch (notification.type) {
+			case "health":
+				this.health = notification.value;
+				this.maxHealth = notification.max;
+				break;
+			// "rupees" and "keys" cases were here too
+		}
+	}
+
+	/**
+	 * Renders the user interface.
+	 * @param {*} context a canvas rendering context to draw on
+	 */
+	render(context) {
+		context.save();
+		context.fillStyle = "#FCF17E";
+		context.fillRect(0, HUD_Y, CANVAS_WIDTH, HUD_HEIGHT);
+		this.renderHearts(context);
+		context.restore();
+	}
+
+	/**
+	 * One heart per 2 health. Each heart shows full (2), half (1) or empty (0),
+	 * and that number is also its index in heartSprites.
+	 * @param {*} context a canvas rendering context to draw on
+	 */
+	renderHearts(context) {
+		const heartCount = this.maxHealth / 2;
+
+		for (let index = 0; index < heartCount; index += 1) {
+			const healthInThisHeart = this.health - index * 2;
+			const fill = Math.max(0, Math.min(2, healthInThisHeart));
+
+			this.heartSprites[fill]?.render(context, 4 + index * 18, HUD_Y + 4);
+		}
+	}
+}
