@@ -7,8 +7,26 @@ export const StateName = {
 	GameOver: "game-over",
 };
 
-export const FontName = {};
+export const FontName = {
+	Fabela: "Fabela",
+	FabiolaThomson: "FabiolaThomson",
+};
 
-export const ImageName = {};
+export const ImageName = {
+	WizardIdle: "wizard-idle",
+	WizardRun: "wizard-run",
+	WizardAttack1: "wizard-attack1",
+	WizardAttack2: "wizard-attack2",
+	WizardHit: "wizard-hit",
+	WizardDeath: "wizard-death",
+	Fairy1: "fairy-1",
+	Fairy2: "fairy-2",
+	Fairy3: "fairy-3",
+	GrasslandGrass: "grassland-grass",
+	GrasslandPaths: "grassland-paths",
+	GrasslandWater: "grassland-water",
+	GrasslandProps: "grassland-props",
+	Items: "items",
+};
 
 export const SoundName = {};
