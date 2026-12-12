@@ -1,6 +1,6 @@
 // Central manifest passed to Game while it constructs image, font, and sound services.
 // Add an entry here for every asset in assets/, using a name from enums.js.
-import { FontName, ImageName } from "./enums.js";
+import { FontName, ImageName, SoundName } from "./enums.js";
 
 /**
  * Font assets loaded during game initialization.
@@ -117,4 +117,21 @@ export const imageDefinitions = [
  *
  * @type {readonly SoundDefinition[]}
  */
-export const soundDefinitions = [];
+export const soundDefinitions = [
+	// Drop your own track at this path; until then it logs a warning and stays silent.
+	{
+		name: SoundName.Music,
+		path: "./assets/sounds/music.mp3",
+		volume: 0.3,
+		loop: true,
+	},
+];
+
+/**
+ * Music tracks played by the Music service.
+ *
+ * @type {Readonly<Record<string, MusicTrack>>}
+ */
+export const musicTracks = {
+	field: { sound: SoundName.Music },
+};

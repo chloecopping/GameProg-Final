@@ -29,4 +29,21 @@ export const ImageName = {
 	Items: "items",
 };
 
-export const SoundName = {};
+export const SoundName = {
+	Music: "music",
+};
+
+/** @type {Directions} */
+export const Direction = {
+	Up: "up",
+	Down: "down",
+	Left: "left",
+	Right: "right",
+};
+
+/** @type {PlayerStates} */
+export const PlayerStateName = {
+	Idle: "idle",
+	Walking: "walking",
+	Attacking: "attacking",
+};
