@@ -167,6 +167,25 @@ export default class Room {
 			}
 		}
 	}
+
+	/**
+	 * Draws the ground with every prop on it, back to front, so menu screens
+	 * can show the field as their background.
+	 *
+	 * @param {CanvasRenderingContext2D} context Rendering context.
+	 * @returns {void}
+	 */
+	renderScenery(context) {
+		this.render(context);
+
+		const props = [...this.props].sort(
+			(first, second) => first.sortY - second.sortY,
+		);
+
+		for (const prop of props) {
+			prop.render(context);
+		}
+	}
 }
 
 /**

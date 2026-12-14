@@ -2,6 +2,8 @@ import Input from "@lib/Input.js";
 import State from "@lib/State.js";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "@src/config.js";
 import { StateName } from "@src/enums.js";
+import Room from "@src/objects/Room.js";
+import { renderMenuBackground } from "./menuBackground.js";
 
 /** Lines of the goal, shown above the controls. */
 const GOAL_LINES = [
@@ -24,6 +26,17 @@ const CONTROLS = [
  * @extends {State<unknown>}
  */
 export default class InstructionsState extends State {
+	/** @type {Room} Field drawn behind the instructions. */
+	background;
+
+	/**
+	 * @param {GameServices} game Browser and game services.
+	 */
+	constructor(game) {
+		super(game);
+		this.background = new Room(game);
+	}
+
 	/**
 	 * @param {number} _dt Elapsed seconds.
 	 * @returns {void}
@@ -41,6 +54,8 @@ export default class InstructionsState extends State {
 	 * @returns {void}
 	 */
 	render(context) {
+		renderMenuBackground(context, this.background);
+
 		const centreX = CANVAS_WIDTH / 2;
 
 		context.fillStyle = "white";
