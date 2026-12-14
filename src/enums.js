@@ -30,7 +30,12 @@ export const ImageName = {
 };
 
 export const SoundName = {
-	Music: "music",
+	ThemeMusic: "theme-music",
+	FieldMusic: "field-music",
+	GameOverMusic: "game-over-music",
+	Wand: "wand",
+	Hurt: "hurt",
+	Death: "death",
 	EnemyHit: "enemy-hit",
 	EnemyKill: "enemy-kill",
 };

@@ -1,5 +1,5 @@
 import Animation from "@lib/Animation.js";
-import { ImageName, StateName } from "@src/enums.js";
+import { ImageName, SoundName, StateName } from "@src/enums.js";
 import { loadWizardFrames } from "@src/sprites.js";
 import PlayerState from "./PlayerState.js";
 
@@ -39,6 +39,7 @@ export default class PlayerDeathState extends PlayerState {
 		this.animation = new Animation(this.deathFrames, FRAME_INTERVAL, 1);
 
 		this.game.music.stop();
+		this.game.sounds.play(SoundName.Death);
 
 		// Fade to white while the wizard falls, then hold the white screen.
 		const fadeDuration = this.deathFrames.length * FRAME_INTERVAL;

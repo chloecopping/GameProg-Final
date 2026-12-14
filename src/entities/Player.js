@@ -5,7 +5,7 @@ import {
 	PLAYER_DAMAGE_COOLDOWN,
 	PLAYER_SPEED,
 } from "@src/config.js";
-import { Direction, PlayerStateName } from "@src/enums.js";
+import { Direction, PlayerStateName, SoundName } from "@src/enums.js";
 import PlayerAttackState from "@src/states/player/PlayerAttackState.js";
 import PlayerDeathState from "@src/states/player/PlayerDeathState.js";
 import PlayerIdleState from "@src/states/player/PlayerIdleState.js";
@@ -94,7 +94,10 @@ export default class Player extends Entity {
 		// Like Zelda: the death state plays the animation, then shows Game Over.
 		if (this.health === 0) {
 			this.stateMachine.change(PlayerStateName.Death);
+			return;
 		}
+
+		this.services.sounds.play(SoundName.Hurt);
 	}
 
 	/** @returns {boolean} Whether the wizard has run out of health. */

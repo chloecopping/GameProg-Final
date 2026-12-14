@@ -118,14 +118,49 @@ export const imageDefinitions = [
  * @type {readonly SoundDefinition[]}
  */
 export const soundDefinitions = [
-	// Drop your own track at this path; until then it logs a warning and stays silent.
+	// Music and sound effects from the Zelda assignment, with Zelda's volumes.
 	{
-		name: SoundName.Music,
-		path: "./assets/sounds/music.mp3",
-		volume: 0.3,
+		name: SoundName.ThemeMusic,
+		path: "./assets/sounds/theme.mp3",
+		size: 1,
+		volume: 0.2,
 		loop: true,
 	},
-	// Enemy sounds: add your own files at these paths.
+	{
+		name: SoundName.FieldMusic,
+		path: "./assets/sounds/tail-cave.mp3",
+		size: 1,
+		volume: 0.2,
+		loop: true,
+	},
+	{
+		name: SoundName.GameOverMusic,
+		path: "./assets/sounds/game-over.mp3",
+		size: 1,
+		volume: 0.2,
+		loop: true,
+	},
+	{
+		name: SoundName.Wand,
+		path: "./assets/sounds/sword.wav",
+		size: 1,
+		volume: 0.35,
+		loop: false,
+	},
+	{
+		name: SoundName.Hurt,
+		path: "./assets/sounds/hurt.wav",
+		size: 1,
+		volume: 0.35,
+		loop: false,
+	},
+	{
+		name: SoundName.Death,
+		path: "./assets/sounds/death.wav",
+		size: 1,
+		volume: 0.35,
+		loop: false,
+	},
 	{
 		name: SoundName.EnemyHit,
 		path: "./assets/sounds/enemy-hit.wav",
@@ -148,5 +183,7 @@ export const soundDefinitions = [
  * @type {Readonly<Record<string, MusicTrack>>}
  */
 export const musicTracks = {
-	field: { sound: SoundName.Music },
+	title: { sound: SoundName.ThemeMusic },
+	field: { sound: SoundName.FieldMusic },
+	gameOver: { sound: SoundName.GameOverMusic },
 };
