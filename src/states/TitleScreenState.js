@@ -1,5 +1,6 @@
 import Input from "@lib/Input.js";
 import State from "@lib/State.js";
+import { musicTracks } from "@src/assets.js";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "@src/config.js";
 import { StateName } from "@src/enums.js";
 import Room from "@src/objects/Room.js";
@@ -20,6 +21,17 @@ export default class TitleScreenState extends State {
 	constructor(game) {
 		super(game);
 		this.background = new Room(game);
+	}
+
+	/**
+	 * Starts the theme, like the Zelda title screen.
+	 *
+	 * @param {unknown} props Transition data.
+	 * @returns {void}
+	 */
+	enter(props) {
+		super.enter(props);
+		this.game.music.play(musicTracks.title);
 	}
 
 	/**
