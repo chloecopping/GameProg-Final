@@ -72,7 +72,7 @@ export default class UserInterface {
 			const healthInThisHeart = this.health - index * 2;
 			const fill = Math.max(0, Math.min(2, healthInThisHeart));
 
-			this.heartSprites[fill]?.render(context, 4 + index * 18, HUD_Y + 4);
+			this.heartSprites[fill]?.render(context, 4 + index * 18, HUD_Y + 6);
 		}
 	}
 }
