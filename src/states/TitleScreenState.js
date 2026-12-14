@@ -1,7 +1,10 @@
 import Input from "@lib/Input.js";
 import State from "@lib/State.js";
+import { musicTracks } from "@src/assets.js";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "@src/config.js";
 import { StateName } from "@src/enums.js";
+import Room from "@src/objects/Room.js";
+import { renderMenuBackground } from "./menuBackground.js";
 
 /**
  * Shows the title until the player starts the game or opens the instructions.
@@ -9,6 +12,28 @@ import { StateName } from "@src/enums.js";
  * @extends {State<unknown>}
  */
 export default class TitleScreenState extends State {
+	/** @type {Room} Field drawn behind the title. */
+	background;
+
+	/**
+	 * @param {GameServices} game Browser and game services.
+	 */
+	constructor(game) {
+		super(game);
+		this.background = new Room(game);
+	}
+
+	/**
+	 * Starts the theme, like the Zelda title screen.
+	 *
+	 * @param {unknown} props Transition data.
+	 * @returns {void}
+	 */
+	enter(props) {
+		super.enter(props);
+		this.game.music.play(musicTracks.title);
+	}
+
 	/**
 	 * @param {number} _dt Elapsed seconds.
 	 * @returns {void}
@@ -28,11 +53,13 @@ export default class TitleScreenState extends State {
 	 * @returns {void}
 	 */
 	render(context) {
+		renderMenuBackground(context, this.background);
+
 		context.fillStyle = "white";
 		context.textAlign = "center";
-		context.font = "40px sans-serif";
+		context.font = "56px sans-serif";
 		context.fillText("Man Fairy", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 3);
-		context.font = "16px sans-serif";
+		context.font = "22px sans-serif";
 		context.fillText(
 			"Press Enter to play, I for instructions",
 			CANVAS_WIDTH / 2,
