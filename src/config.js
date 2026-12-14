@@ -21,8 +21,9 @@ export const ROOM_ROWS = Math.floor(
 	(CANVAS_HEIGHT - HUD_HEIGHT - FIELD_TOP) / TILE_SIZE,
 );
 
-// Player (the wizard).
-export const PLAYER_SPEED = 90;
+// Player (the wizard). Playtesters found him slow and hard to get away from
+// the fairy, so he is a little faster than before, even with the map zoomed out.
+export const PLAYER_SPEED = 150;
 export const PLAYER_WAND_DAMAGE = 1;
 export const PLAYER_WAND_DURATION = 0.56;
 export const PLAYER_WAND_ACTIVE_START = 0.21;
@@ -30,7 +31,10 @@ export const PLAYER_WAND_ACTIVE_END = 0.49;
 export const PLAYER_WAND_REACH = 44;
 export const PLAYER_SPAWN_COLUMN = 5;
 export const PLAYER_SPAWN_ROW = 10;
-export const PLAYER_DAMAGE_COOLDOWN = 0.5;
+// Invincibility after a hit: playtesters said contact damage hit again right
+// away, so the wizard flashes and can't be hurt for this long.
+export const PLAYER_DAMAGE_COOLDOWN = 1;
+export const PLAYER_BLINK_INTERVAL = 0.1;
 
 // Enemies.
 export const ENEMY_KNOCKBACK_DISTANCE = 16;
