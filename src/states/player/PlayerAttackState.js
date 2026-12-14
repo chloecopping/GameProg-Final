@@ -6,7 +6,7 @@ import {
 	PLAYER_WAND_DURATION,
 	PLAYER_WAND_REACH,
 } from "@src/config.js";
-import { ImageName, PlayerStateName } from "@src/enums.js";
+import { ImageName, PlayerStateName, SoundName } from "@src/enums.js";
 import { loadWizardFrames } from "@src/sprites.js";
 import PlayerState from "./PlayerState.js";
 
@@ -44,6 +44,7 @@ export default class PlayerAttackState extends PlayerState {
 	enter(props) {
 		super.enter(props);
 		this.isHitboxActive = false;
+		this.game.sounds.play(SoundName.Wand);
 		this.animation = new Animation(
 			this.swingFrames,
 			PLAYER_WAND_DURATION / this.swingFrames.length,
