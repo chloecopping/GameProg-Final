@@ -59,7 +59,7 @@ export default class TitleScreenState extends State {
 		context.textAlign = "center";
 		context.font = `56px ${FontName.Fabela}`;
 		context.fillText("Man Fairy", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 3);
-		context.font = "22px sans-serif";
+		context.font = `22px ${FontName.FabiolaThomson}`;
 		context.fillText(
 			"Press Enter to play, I for instructions",
 			CANVAS_WIDTH / 2,

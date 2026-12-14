@@ -75,15 +75,15 @@ export default class InstructionsState extends State {
 		context.font = `44px ${FontName.Fabela}`;
 		context.fillText("How to Play", centreX, 80);
 
-		context.font = "20px sans-serif";
+		context.font = `20px ${FontName.FabiolaThomson}`;
 		GOAL_LINES.forEach((line, index) => {
 			context.fillText(line, centreX, 140 + index * 30);
 		});
 
-		context.font = "28px sans-serif";
+		context.font = `28px ${FontName.FabiolaThomson}`;
 		context.fillText("Controls", centreX, 280);
 
-		context.font = "20px sans-serif";
+		context.font = `20px ${FontName.FabiolaThomson}`;
 		CONTROLS.forEach(([keys, action], index) => {
 			const y = 325 + index * 34;
 
@@ -94,7 +94,7 @@ export default class InstructionsState extends State {
 		});
 
 		context.textAlign = "center";
-		context.font = "18px sans-serif";
+		context.font = `18px ${FontName.FabiolaThomson}`;
 		context.fillText("Press Escape to go back", centreX, CANVAS_HEIGHT - 30);
 	}
 }

@@ -55,7 +55,7 @@ export default class GameOverState extends State {
 		context.textAlign = "center";
 		context.font = `56px ${FontName.Fabela}`;
 		context.fillText("Game Over", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
-		context.font = "22px sans-serif";
+		context.font = `22px ${FontName.FabiolaThomson}`;
 		context.fillText(
 			"Press Enter to return to the title",
 			CANVAS_WIDTH / 2,
