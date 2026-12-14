@@ -13,13 +13,13 @@ import Prop from "./Prop.js";
  */
 const FIELD_PROPS = [
 	// A line of trees along the top edge.
-	...Array.from({ length: 10 }, (_, i) => ({
+	...Array.from({ length: ROOM_COLUMNS / 4 }, (_, i) => ({
 		type: /** @type {PropType} */ ("tree"),
 		column: i * 4 + 1,
 		row: 0,
 	})),
 	// A hedge along the bottom edge.
-	...Array.from({ length: 20 }, (_, i) => ({
+	...Array.from({ length: ROOM_COLUMNS / 2 }, (_, i) => ({
 		type: /** @type {PropType} */ ("bush"),
 		column: i * 2,
 		row: ROOM_ROWS - 1,
@@ -39,6 +39,21 @@ const FIELD_PROPS = [
 	{ type: "fence", column: 26, row: 12 },
 	{ type: "fence", column: 28, row: 12 },
 	{ type: "post", column: 30, row: 12 },
+	// The extra space from zooming the map out.
+	{ type: "tree", column: 44, row: 8 },
+	{ type: "tree", column: 52, row: 4 },
+	{ type: "tree", column: 56, row: 15 },
+	{ type: "tree", column: 42, row: 19 },
+	{ type: "tree", column: 25, row: 20 },
+	{ type: "tree", column: 12, row: 21 },
+	{ type: "bush", column: 48, row: 12 },
+	{ type: "bush", column: 50, row: 12 },
+	{ type: "barrel", column: 38, row: 17 },
+	{ type: "barrel", column: 39, row: 17 },
+	{ type: "fence", column: 30, row: 22 },
+	{ type: "fence", column: 32, row: 22 },
+	{ type: "post", column: 34, row: 22 },
+	{ type: "sign", column: 47, row: 22 },
 ];
 
 /**

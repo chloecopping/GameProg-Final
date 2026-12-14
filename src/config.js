@@ -1,8 +1,9 @@
-// The fixed logical resolution of the game. The grass tiles are 16 x 16 and
-// the wizard is about 85 pixels tall, so 640 x 360 fits a 40 x 21 tile field
-// under a 24 pixel HUD bar.
-export const CANVAS_WIDTH = 640;
-export const CANVAS_HEIGHT = 360;
+// The fixed logical resolution of the game. The browser scales the canvas to
+// fit the window, so a bigger resolution zooms the map out: the sprites look
+// smaller and the field has room for more enemies. 960 x 540 fits a 60 x 27
+// tile field between the tree strip and a 28 pixel HUD bar.
+export const CANVAS_WIDTH = 960;
+export const CANVAS_HEIGHT = 540;
 
 // Set to true for pixel-art games so sprites stay crisp when the canvas scales.
 export const PIXEL_ART = true;
@@ -12,7 +13,7 @@ export const DEBUG_TOGGLE_KEY = "Q";
 
 // Field layout.
 export const TILE_SIZE = 16;
-export const HUD_HEIGHT = 24;
+export const HUD_HEIGHT = 28;
 // Grass strip above the field, so the 88 pixel tall trees on the top row
 // fit on screen instead of being cut off.
 export const FIELD_TOP = 80;
@@ -39,4 +40,6 @@ export const PLAYER_BLINK_INTERVAL = 0.1;
 // Enemies.
 export const ENEMY_KNOCKBACK_DISTANCE = 16;
 export const ENEMY_KNOCKBACK_DURATION = 0.2;
-export const DETECT_RANGE = 200;
+// Scaled with the zoomed-out map, so the fairy notices you from about as far
+// across the screen as before.
+export const DETECT_RANGE = 300;

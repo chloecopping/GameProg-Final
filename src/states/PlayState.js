@@ -5,6 +5,7 @@ import {
 	DEBUG_TOGGLE_KEY,
 	PLAYER_SPAWN_COLUMN,
 	PLAYER_SPAWN_ROW,
+	ROOM_COLUMNS,
 } from "@src/config.js";
 import Player from "@src/entities/Player.js";
 import ManFairy from "@src/objects/ManFairy.js";
@@ -77,9 +78,10 @@ export default class PlayState extends State {
 
 		this.enemies = [
 			new ManFairy(this.game, this.room, this.player, {
-				tileIndex: 10 * 40 + 34,
+				tileIndex: 10 * ROOM_COLUMNS + 34,
 				type: "manFairy",
-				speed: 65,
+				// Scaled with the zoomed-out map, so he still looks as fast as before.
+				speed: 95,
 			}),
 		];
 	}
