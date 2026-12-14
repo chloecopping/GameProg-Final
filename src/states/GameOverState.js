@@ -2,7 +2,7 @@ import Input from "@lib/Input.js";
 import State from "@lib/State.js";
 import { musicTracks } from "@src/assets.js";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "@src/config.js";
-import { StateName } from "@src/enums.js";
+import { FontName, StateName } from "@src/enums.js";
 import Room from "@src/objects/Room.js";
 import { renderMenuBackground } from "./menuBackground.js";
 
@@ -53,9 +53,9 @@ export default class GameOverState extends State {
 
 		context.fillStyle = "white";
 		context.textAlign = "center";
-		context.font = "56px sans-serif";
+		context.font = `56px ${FontName.Fabela}`;
 		context.fillText("Game Over", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
-		context.font = "22px sans-serif";
+		context.font = `22px ${FontName.FabiolaThomson}`;
 		context.fillText(
 			"Press Enter to return to the title",
 			CANVAS_WIDTH / 2,
