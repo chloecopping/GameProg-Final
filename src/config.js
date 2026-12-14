@@ -21,8 +21,9 @@ export const ROOM_ROWS = Math.floor(
 	(CANVAS_HEIGHT - HUD_HEIGHT - FIELD_TOP) / TILE_SIZE,
 );
 
-// Player (the wizard).
-export const PLAYER_SPEED = 90;
+// Player (the wizard). Playtesters found him slow and hard to get away from
+// the fairy, so he is a little faster than before, even with the map zoomed out.
+export const PLAYER_SPEED = 150;
 export const PLAYER_WAND_DAMAGE = 1;
 export const PLAYER_WAND_DURATION = 0.56;
 export const PLAYER_WAND_ACTIVE_START = 0.21;
