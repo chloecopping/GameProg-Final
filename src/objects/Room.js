@@ -13,13 +13,13 @@ import Prop from "./Prop.js";
  */
 const FIELD_PROPS = [
 	// A line of trees along the top edge.
-	...Array.from({ length: 10 }, (_, i) => ({
+	...Array.from({ length: ROOM_COLUMNS / 4 }, (_, i) => ({
 		type: /** @type {PropType} */ ("tree"),
 		column: i * 4 + 1,
 		row: 0,
 	})),
 	// A hedge along the bottom edge.
-	...Array.from({ length: 20 }, (_, i) => ({
+	...Array.from({ length: ROOM_COLUMNS / 2 }, (_, i) => ({
 		type: /** @type {PropType} */ ("bush"),
 		column: i * 2,
 		row: ROOM_ROWS - 1,
