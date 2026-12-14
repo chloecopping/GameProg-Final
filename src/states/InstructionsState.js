@@ -2,7 +2,7 @@ import Input from "@lib/Input.js";
 import State from "@lib/State.js";
 import { musicTracks } from "@src/assets.js";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "@src/config.js";
-import { StateName } from "@src/enums.js";
+import { FontName, StateName } from "@src/enums.js";
 import Room from "@src/objects/Room.js";
 import { renderMenuBackground } from "./menuBackground.js";
 
@@ -72,7 +72,7 @@ export default class InstructionsState extends State {
 
 		context.fillStyle = "white";
 		context.textAlign = "center";
-		context.font = "44px sans-serif";
+		context.font = `44px ${FontName.Fabela}`;
 		context.fillText("How to Play", centreX, 80);
 
 		context.font = "20px sans-serif";
