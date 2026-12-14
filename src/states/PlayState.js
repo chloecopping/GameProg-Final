@@ -80,7 +80,8 @@ export default class PlayState extends State {
 			new ManFairy(this.game, this.room, this.player, {
 				tileIndex: 10 * ROOM_COLUMNS + 34,
 				type: "manFairy",
-				speed: 65,
+				// Scaled with the zoomed-out map, so he still looks as fast as before.
+				speed: 95,
 			}),
 		];
 	}

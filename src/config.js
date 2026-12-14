@@ -40,4 +40,6 @@ export const PLAYER_BLINK_INTERVAL = 0.1;
 // Enemies.
 export const ENEMY_KNOCKBACK_DISTANCE = 16;
 export const ENEMY_KNOCKBACK_DURATION = 0.2;
-export const DETECT_RANGE = 200;
+// Scaled with the zoomed-out map, so the fairy notices you from about as far
+// across the screen as before.
+export const DETECT_RANGE = 300;
