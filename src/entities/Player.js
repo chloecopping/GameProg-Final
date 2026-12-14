@@ -1,6 +1,10 @@
 import Input from "@lib/Input.js";
 import StateMachine from "@lib/StateMachine.js";
-import { PLAYER_DAMAGE_COOLDOWN, PLAYER_SPEED } from "@src/config.js";
+import {
+	PLAYER_BLINK_INTERVAL,
+	PLAYER_DAMAGE_COOLDOWN,
+	PLAYER_SPEED,
+} from "@src/config.js";
 import { Direction, PlayerStateName } from "@src/enums.js";
 import PlayerAttackState from "@src/states/player/PlayerAttackState.js";
 import PlayerDeathState from "@src/states/player/PlayerDeathState.js";
@@ -99,6 +103,22 @@ export default class Player extends Entity {
 	}
 
 	/**
+	 * Returns whether the wizard should draw this frame, blinking while
+	 * invincible after a hit, like Link in Zelda.
+	 *
+	 * @returns {boolean} Whether the wizard is on a visible blink interval.
+	 */
+	get isVisible() {
+		if (this.damageCooldown === 0 || this.isDead) {
+			return true;
+		}
+
+		const invincibleElapsed = PLAYER_DAMAGE_COOLDOWN - this.damageCooldown;
+
+		return Math.floor(invincibleElapsed / PLAYER_BLINK_INTERVAL) % 2 === 0;
+	}
+
+	/**
 	 * Subscribes an observer to wizard events.
 	 * @param {*} observer a wizard observer to subscribe
 	 */
@@ -168,7 +188,9 @@ export default class Player extends Entity {
 	 * @returns {void}
 	 */
 	render(context) {
-		this.stateMachine.render(context);
+		if (this.isVisible) {
+			this.stateMachine.render(context);
+		}
 
 		if (!this.services.debug.isVisible) {
 			return;

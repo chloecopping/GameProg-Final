@@ -34,6 +34,7 @@ export const PLAYER_SPAWN_ROW = 10;
 // Invincibility after a hit: playtesters said contact damage hit again right
 // away, so the wizard flashes and can't be hurt for this long.
 export const PLAYER_DAMAGE_COOLDOWN = 1;
+export const PLAYER_BLINK_INTERVAL = 0.1;
 
 // Enemies.
 export const ENEMY_KNOCKBACK_DISTANCE = 16;
