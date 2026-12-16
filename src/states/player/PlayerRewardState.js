@@ -8,11 +8,10 @@ import { ImageName, PlayerStateName, SoundName } from "@src/enums.js";
 import { loadWizardFrames } from "@src/sprites.js";
 import PlayerState from "./PlayerState.js";
 
-const FRAME_INTERVAL = 0.1;
-
 /**
- * Holds the fairy dust pouch up over the wizard's head for a moment, then
- * returns to idle. Ported from the Zelda PlayerKeyState.
+ * Plays the wizard's reward animation after he picks up a fairy dust pouch:
+ * he raises his wand while the dust icon rises over his head, then he returns
+ * to idle. Ported from the Zelda PlayerKeyState.
  */
 export default class PlayerRewardState extends PlayerState {
 	/** @type {readonly ActorFrame[]} */
@@ -27,8 +26,11 @@ export default class PlayerRewardState extends PlayerState {
 	 */
 	constructor(game, player) {
 		super(game, player);
-		// The wizard has no "hold item up" frames, so he stands still.
-		this.rewardFrames = loadWizardFrames(game.images.get(ImageName.WizardIdle));
+		// The Wizard Pack has no "hold item up" frames, so he raises his wand
+		// with his second attack animation instead.
+		this.rewardFrames = loadWizardFrames(
+			game.images.get(ImageName.WizardAttack2),
+		);
 		this.iconSprite = new Sprite(
 			game.images.get(ImageName.FairyDustIcon),
 			0,
@@ -46,7 +48,12 @@ export default class PlayerRewardState extends PlayerState {
 	 */
 	enter(props) {
 		super.enter(props);
-		this.animation = new Animation(this.rewardFrames, FRAME_INTERVAL);
+		// Plays the raise once, holding the last frame until the state ends.
+		this.animation = new Animation(
+			this.rewardFrames,
+			PLAYER_REWARD_DURATION / 2 / this.rewardFrames.length,
+			1,
+		);
 		this.game.sounds.play(SoundName.EnemyHit);
 
 		this.timer.after(PLAYER_REWARD_DURATION, () => {
