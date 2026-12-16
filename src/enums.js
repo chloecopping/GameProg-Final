@@ -54,7 +54,7 @@ export const Direction = {
 	Right: "right",
 };
 
-/** @type {PlayerStates} */
+/** @type {PlayerStates}  */
 export const PlayerStateName = {
 	Idle: "idle",
 	Walking: "walking",
