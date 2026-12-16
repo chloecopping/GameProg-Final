@@ -14,6 +14,8 @@ export const DEBUG_TOGGLE_KEY = "Q";
 // Field layout.
 export const TILE_SIZE = 16;
 export const HUD_HEIGHT = 28;
+// Dark green, to match the grass field.
+export const HUD_COLOR = "#1e4d2b";
 // Grass strip above the field, so the 88 pixel tall trees on the top row
 // fit on screen instead of being cut off.
 export const FIELD_TOP = 80;
