@@ -48,7 +48,20 @@ export default class PlayState extends State {
 	 * @returns {void}
 	 */
 	checkEnemyCollisions() {
+		const playerState = this.player.state;
+		const playerHitbox = playerState.getHitbox();
+
 		for (const enemy of this.enemies) {
+			if (
+				playerHitbox &&
+				playerState.canHit(enemy) &&
+				enemy.state.isVulnerable &&
+				isAABBCollision(playerHitbox, enemy.getHurtbox())
+			) {
+				enemy.takeDamage(playerState.attackDamage, this.player.position);
+				playerState.confirmHit(enemy);
+			}
+
 			const enemyHitbox = enemy.state.getHitbox();
 
 			if (
