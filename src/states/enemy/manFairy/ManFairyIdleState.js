@@ -1,16 +1,13 @@
-import Animation from "@lib/Animation.js";
-import { EnemyStateName, ImageName } from "@src/enums.js";
-import { loadSprites } from "@src/frames.js";
-import { enemySprites } from "@src/sprites.js";
+import { EnemyStateName } from "@src/enums.js";
 import ManFairyState from "./ManFairyState.js";
 
 /**
- * The Man Fairy floats in place until the wizard comes within range, then
- * starts chasing him.
+ * The Man Fairy hasn't seen the wizard yet, so his movement strategy has him
+ * wander around slowly. Once he notices the wizard, he starts chasing.
  */
 export default class ManFairyIdleState extends ManFairyState {
-	/** @type {readonly ActorFrame[]} */
-	idleFrames;
+	/** @type {Record<Facing, readonly ActorFrame[]>} */
+	walkingFrames;
 
 	/**
 	 * @param {GameServices} game Browser and game services.
@@ -18,19 +15,11 @@ export default class ManFairyIdleState extends ManFairyState {
 	 */
 	constructor(game, manFairy) {
 		super(game, manFairy);
-		this.idleFrames = loadSprites(
-			game.images.get(ImageName.Fairy1),
-			enemySprites.manFairy.idle,
-			4,
-		).map((sprite) => ({
-			sprite,
-			anchorX: sprite.width / 2,
-			anchorY: sprite.height,
-		}));
+		this.walkingFrames = this.loadWalkingFrames();
 	}
 
 	/**
-	 * Forgets any old route and starts the idle animation.
+	 * Forgets any old route and starts the walk animation.
 	 *
 	 * @param {unknown} props Transition data.
 	 * @returns {void}
@@ -38,11 +27,12 @@ export default class ManFairyIdleState extends ManFairyState {
 	enter(props) {
 		super.enter(props);
 		this.manFairy.movementStrategy.reset();
-		this.animation = new Animation(this.idleFrames, 0.15);
+		this.restartWalkingAnimation(this.walkingFrames);
 	}
 
 	/**
-	 * Starts chasing once the movement strategy notices the wizard.
+	 * Starts chasing once the strategy notices the wizard. Until then the
+	 * strategy wanders, and the walk animation turns with him.
 	 *
 	 * @param {number} dt Elapsed seconds.
 	 * @returns {void}
@@ -50,13 +40,23 @@ export default class ManFairyIdleState extends ManFairyState {
 	update(dt) {
 		super.update(dt);
 
-		if (this.manFairy.movementStrategy.canDetect(this.manFairy)) {
+		const { movementStrategy } = this.manFairy;
+
+		if (movementStrategy.canDetect(this.manFairy)) {
 			this.manFairy.stateMachine.change(EnemyStateName.Move);
+			return;
+		}
+
+		const facing = this.manFairy.facing;
+		movementStrategy.update(this.manFairy, dt);
+
+		if (this.manFairy.facing !== facing) {
+			this.restartWalkingAnimation(this.walkingFrames);
 		}
 	}
 
 	/**
-	 * Floating in place doesn't hurt the wizard; only the swing does.
+	 * Wandering into the wizard doesn't hurt him; only the swing does.
 	 *
 	 * @returns {undefined} No hitbox while idle.
 	 */
