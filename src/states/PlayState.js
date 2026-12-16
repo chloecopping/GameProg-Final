@@ -150,6 +150,8 @@ export default class PlayState extends State {
 		}
 
 		this.checkEnemyCollisions();
+		// The death state sets isRemoved once its animation finishes.
+		this.enemies = this.enemies.filter((enemy) => !enemy.isRemoved);
 	}
 
 	/**
