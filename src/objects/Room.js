@@ -54,6 +54,22 @@ const FIELD_PROPS = [
 	{ type: "fence", column: 32, row: 22 },
 	{ type: "post", column: 34, row: 22 },
 	{ type: "sign", column: 47, row: 22 },
+	// The extra space from zooming out again, to 80 x 38 tiles.
+	{ type: "tree", column: 64, row: 6 },
+	{ type: "tree", column: 72, row: 12 },
+	{ type: "tree", column: 66, row: 22 },
+	{ type: "tree", column: 75, row: 29 },
+	{ type: "tree", column: 20, row: 30 },
+	{ type: "tree", column: 50, row: 31 },
+	{ type: "tree", column: 36, row: 28 },
+	{ type: "bush", column: 60, row: 17 },
+	{ type: "bush", column: 62, row: 17 },
+	{ type: "barrel", column: 70, row: 32 },
+	{ type: "barrel", column: 71, row: 32 },
+	{ type: "fence", column: 8, row: 30 },
+	{ type: "fence", column: 10, row: 30 },
+	{ type: "post", column: 12, row: 30 },
+	{ type: "sign", column: 58, row: 26 },
 ];
 
 /**

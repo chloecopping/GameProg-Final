@@ -58,9 +58,9 @@ export default class VictoryState extends State {
 
 		context.fillStyle = "white";
 		context.textAlign = "center";
-		context.font = `56px ${FontName.Fabela}`;
+		context.font = `72px ${FontName.Fabela}`;
 		context.fillText("You Win!", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
-		context.font = `22px ${FontName.FabiolaThomson}`;
+		context.font = `30px ${FontName.FabiolaThomson}`;
 		context.fillText(
 			`You defeated all ${FAIRY_TOTAL} Man Fairies`,
 			CANVAS_WIDTH / 2,

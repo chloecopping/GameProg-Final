@@ -1,6 +1,11 @@
 import Sprite from "@lib/Sprite.js";
 import { ImageName } from "@src/enums.js";
-import { CANVAS_HEIGHT, CANVAS_WIDTH, HUD_HEIGHT } from "../config.js";
+import {
+	CANVAS_HEIGHT,
+	CANVAS_WIDTH,
+	HUD_COLOR,
+	HUD_HEIGHT,
+} from "../config.js";
 import { itemSprites } from "../sprites.js";
 
 /** The HUD is the strip at the bottom of the screen, below the room. */
@@ -54,7 +59,7 @@ export default class UserInterface {
 	 */
 	render(context) {
 		context.save();
-		context.fillStyle = "#FCF17E";
+		context.fillStyle = HUD_COLOR;
 		context.fillRect(0, HUD_Y, CANVAS_WIDTH, HUD_HEIGHT);
 		this.renderHearts(context);
 		context.restore();

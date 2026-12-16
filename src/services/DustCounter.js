@@ -54,7 +54,7 @@ export default class DustCounter {
 		this.iconSprite.render(context, 70, HUD_Y + 6);
 
 		context.save();
-		context.fillStyle = "#000";
+		context.fillStyle = "white";
 		context.font = `16px ${FontName.FabiolaThomson}`;
 		context.textBaseline = "top";
 		context.fillText(this.dust.toString(), 90, HUD_Y + 7);
