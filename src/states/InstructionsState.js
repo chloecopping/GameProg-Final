@@ -50,6 +50,8 @@ export default class InstructionsState extends State {
 	}
 
 	/**
+	 * Returns to the title when Escape is pressed.
+	 *
 	 * @param {number} _dt Elapsed seconds.
 	 * @returns {void}
 	 */

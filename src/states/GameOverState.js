@@ -35,6 +35,8 @@ export default class GameOverState extends State {
 	}
 
 	/**
+	 * Returns to the title when Enter is pressed.
+	 *
 	 * @param {number} _dt Elapsed seconds.
 	 * @returns {void}
 	 */
