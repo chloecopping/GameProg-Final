@@ -27,6 +27,8 @@ export const ImageName = {
 	GrasslandWater: "grassland-water",
 	GrasslandProps: "grassland-props",
 	Items: "items",
+	FairyDustPouch: "fairy-dust-pouch",
+	FairyDustIcon: "fairy-dust-icon",
 };
 
 export const SoundName = {
@@ -61,4 +63,5 @@ export const PlayerStateName = {
 	Walking: "walking",
 	Attacking: "attacking",
 	Death: "death",
+	Reward: "reward",
 };

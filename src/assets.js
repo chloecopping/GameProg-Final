@@ -110,6 +110,20 @@ export const imageDefinitions = [
 		width: 64,
 		height: 80,
 	},
+
+	// 16 x 16 fairy dust pouch (dropped on the field) and its HUD icon.
+	{
+		name: ImageName.FairyDustPouch,
+		path: "./assets/images/fairy-dust-pouch.png",
+		width: 16,
+		height: 16,
+	},
+	{
+		name: ImageName.FairyDustIcon,
+		path: "./assets/images/fairy-dust-icon.png",
+		width: 16,
+		height: 16,
+	},
 ];
 
 /**
