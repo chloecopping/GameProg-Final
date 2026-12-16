@@ -25,12 +25,20 @@ export default class AStarMovementStrategy extends MovementStrategy {
 	debugClosed = [];
 	/** @type {{ column: number, row: number }[]} */
 	debugOpen = [];
+	/** Seconds until the route is planned again. @type {number} */
 	repathTimer = 0;
+
+	/** Used while the player is out of range. @type {WanderMovementStrategy} */
 	wander = new WanderMovementStrategy();
 
 	/** Whether the player was in range last frame. @type {boolean} */
 	isChasing = false;
 
+	/**
+	 * Forgets the route and whether the player was in range.
+	 *
+	 * @returns {void}
+	 */
 	reset() {
 		this.path = [];
 		this.repathTimer = 0;
@@ -42,7 +50,7 @@ export default class AStarMovementStrategy extends MovementStrategy {
 	 * player until they are LOSE_RANGE_MULTIPLIER times further than
 	 * DETECT_RANGE.
 	 *
-	 * @param {*} enemy
+	 * @param {Enemy} enemy Enemy looking for the player.
 	 * @returns {boolean} True if the player is within detection range, false otherwise.
 	 */
 	canDetect(enemy) {
@@ -57,10 +65,12 @@ export default class AStarMovementStrategy extends MovementStrategy {
 	}
 
 	/**
-	 * Updates the enemy's position based on the A* pathfinding algorithm.
-	 * @param {*} enemy
-	 * @param {*} dt
-	 * @returns
+	 * Moves the enemy one step along its A* route to the player, or wanders
+	 * while the player is out of range.
+	 *
+	 * @param {Enemy} enemy Enemy to move.
+	 * @param {number} dt Elapsed seconds.
+	 * @returns {void}
 	 */
 	update(enemy, dt) {
 		const wasChasing = this.isChasing;
@@ -135,7 +145,7 @@ export default class AStarMovementStrategy extends MovementStrategy {
 	/**
 	 * Plans a fresh route from the enemy's tile to the player's tile.
 	 *
-	 * @param {*} enemy
+	 * @param {Enemy} enemy Enemy that needs a route.
 	 * @returns {void}
 	 */
 	replan(enemy) {
@@ -159,7 +169,7 @@ export default class AStarMovementStrategy extends MovementStrategy {
 	/**
 	 * Returns whether the enemy's hurtbox is centred on a tile.
 	 *
-	 * @param {*} enemy
+	 * @param {Enemy} enemy Enemy to check.
 	 * @param {{ column: number, row: number }} tile Tile to check.
 	 * @returns {boolean} Whether the enemy has reached the tile's centre.
 	 */
@@ -175,8 +185,9 @@ export default class AStarMovementStrategy extends MovementStrategy {
 
 	/**
 	 * Returns the tile under the middle of an actor's hurtbox.
-	 * @param {any} actor
-	 * @returns {{ column: number, row: number }}
+	 *
+	 * @param {Entity} actor Actor to locate.
+	 * @returns {{ column: number, row: number }} The tile it stands on.
 	 */
 	tileOf(actor) {
 		const box = actor.getHurtbox();
@@ -188,8 +199,9 @@ export default class AStarMovementStrategy extends MovementStrategy {
 
 	/**
 	 * Returns the center pixel position of a tile.
-	 * @param {{ column: number, row: number }} param0
-	 * @returns
+	 *
+	 * @param {{ column: number, row: number }} tile Tile to find the centre of.
+	 * @returns {{ x: number, y: number }} Centre of the tile in room pixels.
 	 */
 	centerOf({ column, row }) {
 		return {
@@ -199,9 +211,11 @@ export default class AStarMovementStrategy extends MovementStrategy {
 	}
 
 	/**
-	 * Renders debug information for the A* pathfinding algorithm.
-	 * @param {*} context
-	 * @param {*} enemy
+	 * Draws the tiles A* checked and the route it chose, for debugging.
+	 *
+	 * @param {CanvasRenderingContext2D} context Rendering context.
+	 * @param {Enemy} enemy Enemy using this strategy.
+	 * @returns {void}
 	 */
 	renderDebug(context, enemy) {
 		/**

@@ -51,7 +51,13 @@ export function manhattanDistance(from, to) {
  * @returns {GridCell[]} Tiles from start to goal inclusive, or empty when unreachable.
  */
 export function findPath(room, start, goal, debug) {
-	const key = (/** @type {GridCell} */ cell) => `${cell.column},${cell.row}`;
+	/**
+	 * Turns a tile into a string, so it can be stored in a Set.
+	 *
+	 * @param {GridCell} cell Tile to name.
+	 * @returns {string} The tile as "column,row".
+	 */
+	const key = (cell) => `${cell.column},${cell.row}`;
 
 	/** @type {PathNode[]} */
 	const open = [
@@ -67,6 +73,11 @@ export function findPath(room, start, goal, debug) {
 	/** @type {Set<string>} */
 	const closed = new Set();
 
+	/**
+	 * Copies the closed and open tiles into debug, if it was given.
+	 *
+	 * @returns {void}
+	 */
 	const record = () => {
 		if (debug) {
 			debug.closed = [...closed];
