@@ -34,6 +34,28 @@ export default class Entity {
 	 */
 	isFacingLeft = false;
 
+	/** @type {number} */
+	maxHealth = 0;
+
+	/** @type {number} */
+	health = 0;
+
+	/** @returns {boolean} Whether the entity has run out of health. */
+	get isDead() {
+		return this.health === 0;
+	}
+
+	/**
+	 * Lowers health by an amount, never below 0. Subclasses add their own reactions.
+	 *
+	 * @param {number} amount Damage to take.
+	 * @param {Vector} [_sourcePosition] Where the hit came from.
+	 * @returns {void}
+	 */
+	takeDamage(amount, _sourcePosition) {
+		this.health = Math.max(0, this.health - amount);
+	}
+
 	/**
 	 * @param {Room} room Room the entity is in.
 	 * @param {number} column Starting tile column.
