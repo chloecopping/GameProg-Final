@@ -1,5 +1,5 @@
 import Sprite from "@lib/Sprite.js";
-import { CANVAS_HEIGHT, HUD_HEIGHT } from "@src/config.js";
+import { CANVAS_HEIGHT, HUD_HEIGHT, HUD_SCALE } from "@src/config.js";
 import { FontName, ImageName } from "@src/enums.js";
 
 /** The HUD is the strip at the bottom of the screen, below the room. */
@@ -51,13 +51,13 @@ export default class DustCounter {
 	 * @returns {void}
 	 */
 	render(context) {
-		this.iconSprite.render(context, 70, HUD_Y + 6);
+		this.iconSprite.render(context, 132, HUD_Y + 8, HUD_SCALE);
 
 		context.save();
 		context.fillStyle = "white";
-		context.font = `16px ${FontName.FabiolaThomson}`;
+		context.font = `28px ${FontName.FabiolaThomson}`;
 		context.textBaseline = "top";
-		context.fillText(this.dust.toString(), 90, HUD_Y + 7);
+		context.fillText(this.dust.toString(), 172, HUD_Y + 10);
 		context.restore();
 	}
 }
