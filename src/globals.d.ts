@@ -3,6 +3,7 @@
 
 import type SpriteClass from "@lib/Sprite.js";
 import type VectorValue from "@lib/Vector.js";
+import type EntityClass from "./entities/Entity.js";
 import type PlayerEntity from "./entities/Player.js";
 import type EnemyEntity from "./objects/Enemy.js";
 import type ManFairyEntity from "./objects/ManFairy.js";
@@ -11,6 +12,7 @@ import type MovementStrategyEntity from "./strategies/MovementStrategy.js";
 
 declare global {
 	// Runtime class aliases used by JSDoc across the game.
+	type Entity = EntityClass;
 	type Player = PlayerEntity;
 	type Room = RoomObject;
 	type Enemy = EnemyEntity;
@@ -18,6 +20,16 @@ declare global {
 	type MovementStrategy = MovementStrategyEntity;
 	type Vector = VectorValue;
 	type TileSprite = SpriteClass;
+
+	/** What the wizard tells its observers (the HUD) when a value changes. */
+	type WizardNotification =
+		| { type: "health"; value: number; max: number }
+		| { type: "dust"; value: number };
+
+	/** Anything that subscribes to the wizard, like the hearts and dust counter. */
+	type WizardObserver = {
+		update(notification: WizardNotification): void;
+	};
 
 	type EnemyStates = {
 		readonly Idle: "idle";
