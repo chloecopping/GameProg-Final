@@ -32,24 +32,6 @@ export const imageDefinitions = [
 		height: 190,
 	},
 	{
-		name: ImageName.Items,
-		path: "./assets/images/items.png",
-		width: 64,
-		height: 80,
-	},
-	{
-		name: ImageName.FairyDustPouch,
-		path: "./assets/images/fairy-dust-pouch.png",
-		width: 64,
-		height: 80,
-	},
-	{
-		name: ImageName.FairyDustIcon,
-		path: "./assets/images/fairy-dust-icon.png",
-		width: 64,
-		height: 80,
-	},
-	{
 		name: ImageName.WizardAttack1,
 		path: "./assets/images/wizard-attack1.png",
 		width: 1848,
@@ -127,6 +109,20 @@ export const imageDefinitions = [
 		path: "./assets/images/items.png",
 		width: 64,
 		height: 80,
+	},
+
+	// 16 x 16 fairy dust pouch (dropped on the field) and its HUD icon.
+	{
+		name: ImageName.FairyDustPouch,
+		path: "./assets/images/fairy-dust-pouch.png",
+		width: 16,
+		height: 16,
+	},
+	{
+		name: ImageName.FairyDustIcon,
+		path: "./assets/images/fairy-dust-icon.png",
+		width: 16,
+		height: 16,
 	},
 ];
 

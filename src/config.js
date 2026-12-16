@@ -58,3 +58,8 @@ export const FAIRY_ATTACK_DURATION = 0.8;
 export const FAIRY_ATTACK_ACTIVE_START = 0.4;
 export const FAIRY_ATTACK_ACTIVE_END = 0.6;
 export const FAIRY_ATTACK_COOLDOWN = 1;
+
+// Fairy dust reward: how long the wizard holds the pouch up, and how far
+// above his feet the pouch icon is drawn.
+export const PLAYER_REWARD_DURATION = 0.6;
+export const PLAYER_REWARD_ICON_OFFSET = 60;

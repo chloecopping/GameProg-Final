@@ -7,13 +7,15 @@ import {
 	PLAYER_SPAWN_ROW,
 	ROOM_COLUMNS,
 } from "@src/config.js";
+import Pickup from "@src/entities/Pickup.js";
 import Player from "@src/entities/Player.js";
 import ManFairy from "@src/objects/ManFairy.js";
-import Pickup from "@src/objects/Pickup.js";
 import Prop from "@src/objects/Prop.js";
 import Room from "@src/objects/Room.js";
 import { renderCollisionDebug } from "@src/roomCollision.js";
+import DustCounter from "@src/services/DustCounter.js";
 import UserInterface from "@src/services/UserInterface.js";
+import FairyDustPouch from "@src/states/player/FairyDustPouch.js";
 
 /**
  * Runs the game itself: the grass field and the wizard. The field and wizard
@@ -25,15 +27,19 @@ export default class PlayState extends State {
 	/** @type {Room} */
 	room;
 
-	/** @type {Pickup[]} */ pickups = [];
-
 	/** @type {Player} */
 	player;
 	/** @type {ManFairy[]} Enemies that are alive in the current field. */
 	enemies = [];
 
+	/** @type {Pickup[]} Pickups lying on the field. */
+	pickups = [];
+
 	/** @type {UserInterface} */
 	userInterface;
+
+	/** @type {DustCounter} */
+	dustCounter;
 
 	/**
 	 * @param {GameServices} game Browser and game services.
@@ -43,6 +49,7 @@ export default class PlayState extends State {
 		this.room = new Room(game);
 		this.player = this.createPlayer();
 		this.userInterface = new UserInterface(game, this.player);
+		this.dustCounter = new DustCounter(game, this.player);
 	}
 
 	/**
@@ -89,6 +96,9 @@ export default class PlayState extends State {
 		this.player = this.createPlayer();
 		this.userInterface = new UserInterface(this.game, this.player);
 		this.player.subscribe(this.userInterface);
+		this.dustCounter = new DustCounter(this.game, this.player);
+		this.player.subscribe(this.dustCounter);
+		this.pickups = [];
 		this.watchDebugValues();
 		this.game.music.play(musicTracks.field);
 
@@ -151,30 +161,61 @@ export default class PlayState extends State {
 	 * @returns {void}
 	 */
 	update(dt) {
+		const { debug, input } = this.game;
+
+		if (input.isKeyPressed(DEBUG_TOGGLE_KEY)) {
+			debug.setVisible(!debug.isVisible);
+		}
+
+		this.player.update(dt);
+
+		for (const enemy of this.enemies) {
+			enemy.update(dt);
+		}
+
+		this.checkEnemyCollisions();
+		this.updatePickups(dt);
+		this.dropPouches();
 		// The death state sets isRemoved once its animation finishes.
-		new FairyDustPouch(this.game, enemy.position.x, enemy.position.y)
 		this.enemies = this.enemies.filter((enemy) => !enemy.isRemoved);
 	}
 
 	/**
-	 * Updates the pickups in the given room.
+	 * Gives each fairy that just finished dying a chance to drop a fairy dust
+	 * pouch where he fell. Like the Zelda Room.removeFinishedEnemies().
 	 *
-	 * @param {*} room a room object that contains pickups to be updated
-	 * @param {*} dt elapsed seconds since the last update
 	 * @returns {void}
 	 */
-	updatePickups(room, dt) {
-		room.pickups = room.pickups.filter((this.pickups) => {
-			this.pickups.update(dt);
+	dropPouches() {
+		for (const enemy of this.enemies) {
+			if (enemy.isRemoved && Math.random() < enemy.dropChance) {
+				this.pickups.push(
+					new FairyDustPouch(this.game, enemy.position.x, enemy.position.y),
+				);
+			}
+		}
+	}
+
+	/**
+	 * Counts down each pickup's collect delay, and collects the ones the
+	 * wizard touches. Ported from the Zelda PlayState.updatePickups().
+	 *
+	 * @param {number} dt Elapsed seconds.
+	 * @returns {void}
+	 */
+	updatePickups(dt) {
+		this.pickups = this.pickups.filter((pickup) => {
+			pickup.update(dt);
 
 			if (
-				this.pickups.collectDelay > 0 ||
-				!isAABBCollision(this.player.getHurtbox(), this.pickups.getHurtbox())
+				this.player.isDead ||
+				pickup.collectDelay > 0 ||
+				!isAABBCollision(this.player.getHurtbox(), pickup.getHurtbox())
 			) {
 				return true;
 			}
 
-			this.pickups.onCollect(this.player);
+			pickup.collect(this.player);
 			return false;
 		});
 	}
@@ -190,6 +231,11 @@ export default class PlayState extends State {
 
 		if (this.game.debug.isVisible) {
 			renderCollisionDebug(context, this.room);
+		}
+
+		// Pickups lie flat on the ground, so they are drawn under everything.
+		for (const pickup of this.pickups) {
+			pickup.render(context, this.room.position);
 		}
 
 		/** @type {(Player | Prop | ManFairy)[]} */
@@ -208,12 +254,10 @@ export default class PlayState extends State {
 		}
 
 		this.userInterface.render(context);
+		this.dustCounter.render(context);
 
 		if (this.player.isDead) {
 			this.player.render(context);
 		}
-
-		this.userInterface.render(context)
-		this.dustCounter.render(context)
 	}
 }

@@ -8,6 +8,7 @@ import { Direction, PlayerStateName, SoundName } from "@src/enums.js";
 import PlayerAttackState from "@src/states/player/PlayerAttackState.js";
 import PlayerDeathState from "@src/states/player/PlayerDeathState.js";
 import PlayerIdleState from "@src/states/player/PlayerIdleState.js";
+import PlayerRewardState from "@src/states/player/PlayerRewardState.js";
 import PlayerState from "@src/states/player/PlayerState.js";
 import PlayerWalkingState from "@src/states/player/PlayerWalkingState.js";
 import Entity from "./Entity.js";
@@ -28,6 +29,7 @@ export default class Player extends Entity {
 
 	maxHealth = 6;
 	health = 6;
+	/** Fairy dust pouches collected; each one adds 1 wand damage. */
 	dust = 0;
 
 	damageCooldown = 0; // seconds remaining until the wizard can take damage again
@@ -57,6 +59,10 @@ export default class Player extends Entity {
 		this.stateMachine.add(
 			PlayerStateName.Death,
 			new PlayerDeathState(services, this),
+		);
+		this.stateMachine.add(
+			PlayerStateName.Reward,
+			new PlayerRewardState(services, this),
 		);
 		this.setFacing(Direction.Right);
 		this.stateMachine.change(PlayerStateName.Idle);

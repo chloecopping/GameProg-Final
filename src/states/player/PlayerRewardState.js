@@ -1,17 +1,25 @@
 import Animation from "@lib/Animation.js";
-import {} from "@src/config/sprites.js";
+import Sprite from "@lib/Sprite.js";
+import {
+	PLAYER_REWARD_DURATION,
+	PLAYER_REWARD_ICON_OFFSET,
+} from "@src/config.js";
 import { ImageName, PlayerStateName, SoundName } from "@src/enums.js";
-import { loadSprites } from "@src/frames.js";
-import PlayerState from "./PlayerState.js";
-import Pickup from "@src/objects/Pickup.js";
 import { loadWizardFrames } from "@src/sprites.js";
+import PlayerState from "./PlayerState.js";
 
 const FRAME_INTERVAL = 0.1;
 
-/** Plays Link's reward animation, then returns to idle. */
+/**
+ * Holds the fairy dust pouch up over the wizard's head for a moment, then
+ * returns to idle. Ported from the Zelda PlayerKeyState.
+ */
 export default class PlayerRewardState extends PlayerState {
 	/** @type {readonly ActorFrame[]} */
-	keyRetrieveFrames;
+	rewardFrames;
+
+	/** @type {Sprite} */
+	iconSprite;
 
 	/**
 	 * @param {GameServices} game Browser and game services.
@@ -19,32 +27,47 @@ export default class PlayerRewardState extends PlayerState {
 	 */
 	constructor(game, player) {
 		super(game, player);
-		const sprites = loadWizardFrames(game.images.get(ImageName.WizardIdle));
-
-		this.keyRetrieveFrames = sprites.map((sprite) => ({
-			sprite,
-			isMirrored: false,
-		}));
+		// The wizard has no "hold item up" frames, so he stands still.
+		this.rewardFrames = loadWizardFrames(game.images.get(ImageName.WizardIdle));
+		this.iconSprite = new Sprite(
+			game.images.get(ImageName.FairyDustIcon),
+			0,
+			0,
+			16,
+			16,
+		);
 	}
 
 	/**
-	 * Plays the reward animation, then returns Link to idle.
+	 * Plays the reward animation, then returns the wizard to idle.
 	 *
 	 * @param {unknown} props Transition data.
 	 * @returns {void}
 	 */
 	enter(props) {
 		super.enter(props);
-		super.render(context);
-		this.player.feet.x -= 8;
-		this.player.feet.y -= 70;
-		this.animation = new Animation(this.keyRetrieveFrames, FRAME_INTERVAL, 0.6);
+		this.animation = new Animation(this.rewardFrames, FRAME_INTERVAL);
 		this.game.sounds.play(SoundName.EnemyHit);
 
-		const animationDuration = this.keyRetrieveFrames.length * FRAME_INTERVAL;
-
-		this.timer.after(animationDuration, () => {
+		this.timer.after(PLAYER_REWARD_DURATION, () => {
 			this.player.stateMachine.change(PlayerStateName.Idle);
 		});
+	}
+
+	/**
+	 * Draws the wizard, then the pouch icon above his head.
+	 *
+	 * @param {CanvasRenderingContext2D} context Rendering context.
+	 * @returns {void}
+	 */
+	render(context) {
+		super.render(context);
+
+		const { feet, room } = this.player;
+		this.iconSprite.render(
+			context,
+			Math.round(room.position.x + feet.x - this.iconSprite.width / 2),
+			Math.round(room.position.y + feet.y - PLAYER_REWARD_ICON_OFFSET),
+		);
 	}
 }
