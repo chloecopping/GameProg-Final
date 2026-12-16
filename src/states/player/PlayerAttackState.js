@@ -82,6 +82,6 @@ export default class PlayerAttackState extends PlayerState {
 
 	/** @returns {number} Damage one swing deals. */
 	get attackDamage() {
-		return PLAYER_WAND_DAMAGE;
+		return PLAYER_WAND_DAMAGE + this.player.dust;
 	}
 }

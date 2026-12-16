@@ -28,6 +28,7 @@ export default class Player extends Entity {
 
 	maxHealth = 6;
 	health = 6;
+	dust = 0;
 
 	damageCooldown = 0; // seconds remaining until the wizard can take damage again
 
