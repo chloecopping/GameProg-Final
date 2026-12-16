@@ -76,5 +76,9 @@ export const FAIRY_SPAWN_MIN_DISTANCE = 300;
 
 // Fairy dust reward: how long the wizard holds the pouch up, and how far
 // above his feet the pouch icon is drawn.
-export const PLAYER_REWARD_DURATION = 0.6;
+export const PLAYER_REWARD_DURATION = 1;
 export const PLAYER_REWARD_ICON_OFFSET = 60;
+// Seconds the dust icon takes to rise from the wizard's feet to over his head.
+export const PLAYER_REWARD_RISE_DURATION = 0.35;
+// How many pixels the dust icon bobs up and down once it is over his head.
+export const PLAYER_REWARD_BOB_HEIGHT = 3;
