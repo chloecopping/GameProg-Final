@@ -70,31 +70,48 @@ export default class InstructionsState extends State {
 
 		const centreX = CANVAS_WIDTH / 2;
 
+		context.save();
+
+		// A darker panel behind the text, so the field doesn't show through it.
+		context.fillStyle = "rgba(0, 0, 0, 0.6)";
+		context.fillRect(centreX - 480, 40, 960, CANVAS_HEIGHT - 80);
+
+		// A soft shadow keeps thin letters readable on any background.
+		context.shadowColor = "black";
+		context.shadowBlur = 4;
+		context.shadowOffsetX = 2;
+		context.shadowOffsetY = 2;
+
 		context.fillStyle = "white";
 		context.textAlign = "center";
-		context.font = `44px ${FontName.Fabela}`;
-		context.fillText("How to Play", centreX, 80);
+		context.font = `64px ${FontName.Fabela}`;
+		context.fillText("How to Play", centreX, 120);
 
-		context.font = `20px ${FontName.FabiolaThomson}`;
+		context.font = `30px ${FontName.FabiolaThomson}`;
 		GOAL_LINES.forEach((line, index) => {
-			context.fillText(line, centreX, 140 + index * 30);
+			context.fillText(line, centreX, 190 + index * 42);
 		});
 
-		context.font = `28px ${FontName.FabiolaThomson}`;
-		context.fillText("Controls", centreX, 280);
+		context.font = `40px ${FontName.Fabela}`;
+		context.fillText("Controls", centreX, 370);
 
-		context.font = `20px ${FontName.FabiolaThomson}`;
+		context.font = `30px ${FontName.FabiolaThomson}`;
 		CONTROLS.forEach(([keys, action], index) => {
-			const y = 325 + index * 34;
+			const y = 430 + index * 46;
 
+			// Keys in gold on the left, what they do in white on the right.
+			context.fillStyle = "#ffd54a";
 			context.textAlign = "right";
-			context.fillText(keys, centreX - 20, y);
+			context.fillText(keys, centreX - 24, y);
+			context.fillStyle = "white";
 			context.textAlign = "left";
-			context.fillText(action, centreX + 20, y);
+			context.fillText(action, centreX + 24, y);
 		});
 
 		context.textAlign = "center";
-		context.font = `18px ${FontName.FabiolaThomson}`;
-		context.fillText("Press Escape to go back", centreX, CANVAS_HEIGHT - 30);
+		context.font = `26px ${FontName.FabiolaThomson}`;
+		context.fillText("Press Escape to go back", centreX, CANVAS_HEIGHT - 64);
+
+		context.restore();
 	}
 }
