@@ -22,6 +22,13 @@ export default class PlayerState extends State {
 	timer = new Timer();
 
 	/**
+	 * Enemies this state's attack has already hit, so it hits each only once.
+	 *
+	 * @type {Set<Enemy>}
+	 */
+	hitEnemies = new Set();
+
+	/**
 	 * @param {GameServices} game Browser and game services.
 	 * @param {Player} player Player that owns this state.
 	 */
@@ -30,6 +37,16 @@ export default class PlayerState extends State {
 		this.player = player;
 	}
 
+	/**
+	 * Starts each visit with no enemies hit yet.
+	 *
+	 * @param {Props} props Transition data.
+	 * @returns {void}
+	 */
+	enter(props) {
+		super.enter(props);
+		this.hitEnemies.clear();
+	}
 	/**
 	 * Advances this state's animation and scheduled work.
 	 *
@@ -59,6 +76,26 @@ export default class PlayerState extends State {
 		if (frame) {
 			this.player.renderFrame(context, frame);
 		}
+	}
+
+	/**
+	 * Returns whether this state's attack may still damage an enemy.
+	 *
+	 * @param {Enemy} enemy Enemy the attack touches.
+	 * @returns {boolean} Whether the enemy can be hit.
+	 */
+	canHit(enemy) {
+		return !this.hitEnemies.has(enemy);
+	}
+
+	/**
+	 * Records a hit so this state's attack cannot hit that enemy again.
+	 *
+	 * @param {Enemy} enemy Enemy that was hit.
+	 * @returns {void}
+	 */
+	confirmHit(enemy) {
+		this.hitEnemies.add(enemy);
 	}
 
 	/**
