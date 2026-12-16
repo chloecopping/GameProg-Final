@@ -12,16 +12,23 @@ import { itemSprites } from "../sprites.js";
 /** The HUD is the strip at the bottom of the screen, below the room. */
 const HUD_Y = CANVAS_HEIGHT - HUD_HEIGHT;
 
+/**
+ * The HUD bar: shows the wizard's hearts. It subscribes to the wizard and
+ * only changes when told, so the wizard doesn't know it exists.
+ */
 export default class UserInterface {
+	/** @type {number} */
 	health;
+
+	/** @type {number} */
 	maxHealth;
+
+	/** @type {Sprite[]} Empty, half and full heart, by index. */
 	heartSprites;
 
 	/**
-	 * Creates a new UserInterface.
-	 * @param {*} services access to game services, including images
-	 * @param {*} player the player object to observe for changes in health
-	 * @param {*} player
+	 * @param {GameServices} services Access to game services, including images.
+	 * @param {Player} player The wizard whose health is shown.
 	 */
 	constructor(services, player) {
 		const sprites = Sprite.loadByConfig(services.images.get(ImageName.Items), {
@@ -39,10 +46,11 @@ export default class UserInterface {
 		this.heartSprites = heartSprites;
 	}
 
-	/** Called by Player.notify() whenever a value changes. */
 	/**
-	 * Updates the user interface based on the notification.
-	 * @param {*} notification a notification object containing the type of change and the new value
+	 * Called by Player.notify() whenever a value changes.
+	 *
+	 * @param {WizardNotification} notification What changed, and its new value.
+	 * @returns {void}
 	 */
 	update(notification) {
 		switch (notification.type) {
@@ -55,8 +63,10 @@ export default class UserInterface {
 	}
 
 	/**
-	 * Renders the user interface.
-	 * @param {*} context a canvas rendering context to draw on
+	 * Draws the HUD bar and the hearts on it.
+	 *
+	 * @param {CanvasRenderingContext2D} context Rendering context.
+	 * @returns {void}
 	 */
 	render(context) {
 		context.save();
@@ -69,7 +79,9 @@ export default class UserInterface {
 	/**
 	 * One heart per 2 health. Each heart shows full (2), half (1) or empty (0),
 	 * and that number is also its index in heartSprites.
-	 * @param {*} context a canvas rendering context to draw on
+	 *
+	 * @param {CanvasRenderingContext2D} context Rendering context.
+	 * @returns {void}
 	 */
 	renderHearts(context) {
 		const heartCount = this.maxHealth / 2;

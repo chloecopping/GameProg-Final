@@ -35,7 +35,7 @@ export default class DustCounter {
 	/**
 	 * Called by Player.notify() whenever a value changes.
 	 *
-	 * @param {{ type: string, value: number }} notification What changed.
+	 * @param {WizardNotification} notification What changed.
 	 * @returns {void}
 	 */
 	update(notification) {

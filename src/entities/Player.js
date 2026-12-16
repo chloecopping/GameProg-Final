@@ -25,6 +25,7 @@ export default class Player extends Entity {
 	/** @type {number} */
 	speed = PLAYER_SPEED;
 
+	/** @type {Set<WizardObserver>} HUD parts listening for changes. */
 	observers = new Set();
 
 	maxHealth = 6;
@@ -81,9 +82,11 @@ export default class Player extends Entity {
 	}
 
 	/**
-	 * Takes damage from an attack.
-	 * @param {*} amount The amount of damage to take.
-	 * @param {*} _sourcePosition The position of the attack's source (unused for now, kept for knockback later).
+	 * Takes damage from an attack, unless the wizard is still invincible
+	 * from the last hit.
+	 *
+	 * @param {number} amount The amount of damage to take.
+	 * @param {Vector} _sourcePosition The position of the attack's source (unused for now, kept for knockback later).
 	 * @returns {void}
 	 */
 	takeDamage(amount, _sourcePosition) {
@@ -120,23 +123,29 @@ export default class Player extends Entity {
 
 	/**
 	 * Subscribes an observer to wizard events.
-	 * @param {*} observer a wizard observer to subscribe
+	 *
+	 * @param {WizardObserver} observer A wizard observer to subscribe.
+	 * @returns {void}
 	 */
 	subscribe(observer) {
 		this.observers.add(observer);
 	}
 
 	/**
-	 *  Unsubscribes an observer from wizard events.
-	 * @param {*} observer a  wizard observer to unsubscribe
+	 * Unsubscribes an observer from wizard events.
+	 *
+	 * @param {WizardObserver} observer A wizard observer to unsubscribe.
+	 * @returns {void}
 	 */
 	unsubscribe(observer) {
 		this.observers.delete(observer);
 	}
 
 	/**
-	 *  Notifies all observers of a wizard event, such as a health change.
-	 * @param {*} notification a notification object to send to observers
+	 * Notifies all observers of a wizard event, such as a health change.
+	 *
+	 * @param {WizardNotification} notification What changed, sent to every observer.
+	 * @returns {void}
 	 */
 	notify(notification) {
 		for (const observer of this.observers) {
