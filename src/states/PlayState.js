@@ -1,12 +1,16 @@
 import { isAABBCollision } from "@lib/Collision.js";
+import { getRandomPositiveInteger } from "@lib/Random.js";
 import State from "@lib/State.js";
 import { musicTracks } from "@src/assets.js";
 import {
 	DEBUG_TOGGLE_KEY,
+	FAIRY_SPAWN_MIN_DISTANCE,
 	FAIRY_TOTAL,
 	PLAYER_SPAWN_COLUMN,
 	PLAYER_SPAWN_ROW,
 	ROOM_COLUMNS,
+	ROOM_ROWS,
+	TILE_SIZE,
 } from "@src/config.js";
 import Pickup from "@src/entities/Pickup.js";
 import Player from "@src/entities/Player.js";
@@ -14,7 +18,7 @@ import { StateName } from "@src/enums.js";
 import ManFairy from "@src/objects/ManFairy.js";
 import Prop from "@src/objects/Prop.js";
 import Room from "@src/objects/Room.js";
-import { renderCollisionDebug } from "@src/roomCollision.js";
+import { isSolidTileAt, renderCollisionDebug } from "@src/roomCollision.js";
 import DustCounter from "@src/services/DustCounter.js";
 import UserInterface from "@src/services/UserInterface.js";
 import FairyDustPouch from "@src/states/player/FairyDustPouch.js";
@@ -112,17 +116,65 @@ export default class PlayState extends State {
 	}
 
 	/**
-	 * Creates the next Man Fairy at his spawn tile.
+	 * Creates the next Man Fairy on a random open tile.
 	 *
 	 * @returns {ManFairy} The new fairy.
 	 */
 	spawnFairy() {
 		return new ManFairy(this.game, this.room, this.player, {
-			tileIndex: 10 * ROOM_COLUMNS + 34,
+			tileIndex: this.pickFairySpawnTile(),
 			type: "manFairy",
 			// Scaled with the zoomed-out map, so he still looks as fast as before.
 			speed: 127,
 		});
+	}
+
+	/**
+	 * Picks a random tile for the next fairy: open, with open tiles all around
+	 * it so he isn't stuck in a prop, and far enough from the wizard. Falls back
+	 * to the old fixed spawn tile if no tile is found.
+	 *
+	 * @returns {number} Tile index, row by row.
+	 */
+	pickFairySpawnTile() {
+		const { feet } = this.player;
+
+		for (let attempt = 0; attempt < 200; attempt++) {
+			const column = getRandomPositiveInteger(2, ROOM_COLUMNS - 3);
+			const row = getRandomPositiveInteger(2, ROOM_ROWS - 3);
+			const distance = Math.hypot(
+				(column + 0.5) * TILE_SIZE - feet.x,
+				(row + 0.5) * TILE_SIZE - feet.y,
+			);
+
+			if (
+				distance >= FAIRY_SPAWN_MIN_DISTANCE &&
+				this.isTileAreaOpen(column, row)
+			) {
+				return row * ROOM_COLUMNS + column;
+			}
+		}
+
+		return 10 * ROOM_COLUMNS + 34;
+	}
+
+	/**
+	 * Returns whether a tile and the 8 tiles around it are all open.
+	 *
+	 * @param {number} column Tile column.
+	 * @param {number} row Tile row.
+	 * @returns {boolean} Whether the 3 x 3 block has no solid tile.
+	 */
+	isTileAreaOpen(column, row) {
+		for (let y = row - 1; y <= row + 1; y++) {
+			for (let x = column - 1; x <= column + 1; x++) {
+				if (isSolidTileAt(this.room, x, y)) {
+					return false;
+				}
+			}
+		}
+
+		return true;
 	}
 
 	/** Stops the music and this game's debug values. @returns {void} */

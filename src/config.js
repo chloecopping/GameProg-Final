@@ -70,6 +70,9 @@ export const FAIRY_ATTACK_COOLDOWN = 1;
 // The contract says there are 8 Man Fairies in total. A new one appears
 // each time one dies, and killing the last one wins the game.
 export const FAIRY_TOTAL = 8;
+// A new fairy spawns on a random open tile at least this far from the wizard,
+// so he never appears right on top of him.
+export const FAIRY_SPAWN_MIN_DISTANCE = 300;
 
 // Fairy dust reward: how long the wizard holds the pouch up, and how far
 // above his feet the pouch icon is drawn.
