@@ -1,3 +1,4 @@
+import StateMachine from "@lib/StateMachine.js";
 import Vector from "@lib/Vector.js";
 import { TILE_SIZE } from "@src/config.js";
 import { stepUntilBlocked } from "@src/directions.js";
@@ -34,6 +35,13 @@ export default class Entity {
 	 */
 	isFacingLeft = false;
 
+	/**
+	 * Each subclass registers its own states here.
+	 *
+	 * @type {StateMachine}
+	 */
+	stateMachine = new StateMachine();
+
 	/** @type {number} */
 	maxHealth = 0;
 
@@ -54,6 +62,26 @@ export default class Entity {
 	 */
 	takeDamage(amount, _sourcePosition) {
 		this.health = Math.max(0, this.health - amount);
+	}
+
+	/**
+	 * Updates the active state.
+	 *
+	 * @param {number} dt Elapsed seconds.
+	 * @returns {void}
+	 */
+	update(dt) {
+		this.stateMachine.update(dt);
+	}
+
+	/**
+	 * Lets the active state draw the entity.
+	 *
+	 * @param {CanvasRenderingContext2D} context Rendering context.
+	 * @returns {void}
+	 */
+	render(context) {
+		this.stateMachine.render(context);
 	}
 
 	/**
