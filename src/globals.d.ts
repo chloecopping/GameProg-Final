@@ -20,6 +20,7 @@ declare global {
 	type TileSprite = SpriteClass;
 
 	type EnemyStates = {
+		readonly Idle: "idle";
 		readonly Move: "move";
 		readonly Attacking: "attacking";
 		readonly Death: "death";

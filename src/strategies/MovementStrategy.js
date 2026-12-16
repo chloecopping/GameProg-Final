@@ -17,6 +17,17 @@ export default class MovementStrategy {
 	update(_enemy, _dt) {}
 
 	/**
+	 * Returns whether this strategy has noticed the player. Strategies that
+	 * don't follow the player never notice them.
+	 *
+	 * @param {Enemy} _enemy Enemy using this strategy.
+	 * @returns {boolean} Whether the player has been noticed.
+	 */
+	canDetect(_enemy) {
+		return false;
+	}
+
+	/**
 	 * Draws strategy-specific collision debugging.
 	 *
 	 * @param {CanvasRenderingContext2D} _context Rendering context.

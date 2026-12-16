@@ -107,6 +107,7 @@ function fairyRow(row, count) {
  */
 export const enemySprites = {
 	manFairy: {
+		idle: fairyRow(0, 4),
 		walk: fairyRow(1, 4),
 		fly: fairyRow(1, 4),
 		attack: fairyRow(2, 4),
