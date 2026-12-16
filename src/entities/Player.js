@@ -1,5 +1,4 @@
 import Input from "@lib/Input.js";
-import StateMachine from "@lib/StateMachine.js";
 import {
 	PLAYER_BLINK_INTERVAL,
 	PLAYER_DAMAGE_COOLDOWN,
@@ -25,9 +24,6 @@ export default class Player extends Entity {
 	/** @type {number} */
 	speed = PLAYER_SPEED;
 
-	/** @type {StateMachine} */
-	stateMachine;
-
 	observers = new Set();
 
 	maxHealth = 6;
@@ -45,7 +41,6 @@ export default class Player extends Entity {
 		super(room, column, row);
 		this.services = services;
 
-		this.stateMachine = new StateMachine();
 		this.stateMachine.add(
 			PlayerStateName.Idle,
 			new PlayerIdleState(services, this),
@@ -75,7 +70,7 @@ export default class Player extends Entity {
 	update(dt) {
 		// Count down the invulnerability window, so the wizard can be hurt again.
 		this.damageCooldown = Math.max(0, this.damageCooldown - dt);
-		this.stateMachine.update(dt);
+		super.update(dt);
 	}
 
 	/**
@@ -187,7 +182,7 @@ export default class Player extends Entity {
 	 */
 	render(context) {
 		if (this.isVisible) {
-			this.stateMachine.render(context);
+			super.render(context);
 		}
 
 		if (!this.services.debug.isVisible) {
