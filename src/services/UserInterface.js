@@ -5,6 +5,7 @@ import {
 	CANVAS_WIDTH,
 	HUD_COLOR,
 	HUD_HEIGHT,
+	HUD_SCALE,
 } from "../config.js";
 import { itemSprites } from "../sprites.js";
 
@@ -77,7 +78,12 @@ export default class UserInterface {
 			const healthInThisHeart = this.health - index * 2;
 			const fill = Math.max(0, Math.min(2, healthInThisHeart));
 
-			this.heartSprites[fill]?.render(context, 4 + index * 18, HUD_Y + 6);
+			this.heartSprites[fill]?.render(
+				context,
+				8 + index * 36,
+				HUD_Y + 8,
+				HUD_SCALE,
+			);
 		}
 	}
 }

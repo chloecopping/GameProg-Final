@@ -1,7 +1,7 @@
 // The fixed logical resolution of the game. The browser scales the canvas to
 // fit the window, so a bigger resolution zooms the map out: the sprites look
-// smaller and more of the field fits on screen. 1280 x 720 fits an 80 x 38
-// tile field between the tree strip and a 32 pixel HUD bar.
+// smaller and more of the field fits on screen. 1280 x 720 fits an 80 x 37
+// tile field between the tree strip and a 48 pixel HUD bar.
 export const CANVAS_WIDTH = 1280;
 export const CANVAS_HEIGHT = 720;
 
@@ -13,7 +13,10 @@ export const DEBUG_TOGGLE_KEY = "Q";
 
 // Field layout.
 export const TILE_SIZE = 16;
-export const HUD_HEIGHT = 32;
+export const HUD_HEIGHT = 48;
+// HUD icons are drawn at this scale, so the 16 x 16 hearts and dust pouch
+// are easy to see on the zoomed-out canvas.
+export const HUD_SCALE = 2;
 // Dark green, to match the grass field.
 export const HUD_COLOR = "#1e4d2b";
 // Grass strip above the field, so the 88 pixel tall trees on the top row
