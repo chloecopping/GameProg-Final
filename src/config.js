@@ -43,6 +43,10 @@ export const ENEMY_KNOCKBACK_DURATION = 0.2;
 // A hit fairy blinks for this long, so a hit that doesn't kill still shows.
 export const ENEMY_HIT_FLASH_DURATION = 0.3;
 export const ENEMY_HIT_FLASH_INTERVAL = 0.05;
+// The fairy's health bar floats just above his head, about 70 px above his feet.
+export const ENEMY_HEALTH_BAR_WIDTH = 30;
+export const ENEMY_HEALTH_BAR_HEIGHT = 4;
+export const ENEMY_HEALTH_BAR_OFFSET = 76;
 // Scaled with the zoomed-out map, so the fairy notices you from about as far
 // across the screen as before.
 export const DETECT_RANGE = 300;
