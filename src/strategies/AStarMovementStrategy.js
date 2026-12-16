@@ -1,4 +1,8 @@
-import { DETECT_RANGE, TILE_SIZE } from "@src/config.js";
+import {
+	DETECT_RANGE,
+	FAIRY_WANDER_SPEED_SCALE,
+	TILE_SIZE,
+} from "@src/config.js";
 import { findPath } from "@src/pathfinding.js";
 import MovementStrategy from "./MovementStrategy.js";
 import WanderMovementStrategy from "./WanderMovementStrategy.js";
@@ -29,7 +33,7 @@ export default class AStarMovementStrategy extends MovementStrategy {
 	repathTimer = 0;
 
 	/** Used while the player is out of range. @type {WanderMovementStrategy} */
-	wander = new WanderMovementStrategy();
+	wander = new WanderMovementStrategy(FAIRY_WANDER_SPEED_SCALE);
 
 	/** Whether the player was in range last frame. @type {boolean} */
 	isChasing = false;
