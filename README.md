@@ -126,7 +126,7 @@ The level and score sit in the top corners, with the hearts next to the score, s
 
 1. **Map:** [Free forest top down pack, 16x16](https://lamorapedia.itch.io/grasslands-free)
 2. **Player:** [LuizMelo's Wizard Pack](https://luizmelo.itch.io/wizard-pack)
-3. **Man Fairy:** [Elthen's Fairy Sprites](https://free-game-assets.itch.io/free-2d-fairy-sprite-sheets)
+3. **Man Fairy:** [Elthen's Fairy Sprites](https://elthen.itch.io/2d-pixel-art-fairy-sprites)
 6. **Accessories & Hearts:** [Game - itch.io](https://itch.io/queue/c/5056770/game?game_id=367853&password=)
 
 
@@ -134,7 +134,7 @@ The level and score sit in the top corners, with the hearts next to the score, s
 
 1. **Map:** [Simple Forest Top-Down Pack by Brendon Bancer](https://brendon-bancer.itch.io/topdownpackforestpack)
 2. **Player:** [TINY QUESTERS — Free Warrior by bobddadoo](https://bobddadoo.itch.io/tiny-questers-warrior)
-3. **Man Fairy:** [Free 2D Fairy Sprite Sheets by Free Game Assets](https://elthen.itch.io/2d-pixel-art-fairy-sprites)
+3. **Man Fairy:** [Free 2D Fairy Sprite Sheets by Free Game Assets](https://free-game-assets.itch.io/free-2d-fairy-sprite-sheets)
 4. **Accessories & Hearts:** [Game - itch.io](https://itch.io/queue/c/5056770/game?game_id=367853&password=)
 
 ### ✏️ Fonts
