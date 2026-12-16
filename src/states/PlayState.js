@@ -103,6 +103,7 @@ export default class PlayState extends State {
 	exit() {
 		this.game.music.stop();
 		this.game.debug.unwatch("Wizard");
+		this.game.debug.unwatch("Man Fairy");
 		super.exit();
 	}
 
@@ -129,6 +130,16 @@ export default class PlayState extends State {
 			x: () => player.position.x,
 			y: () => player.position.y,
 			facing: () => player.facing,
+		});
+
+		// Reads this.enemies each time, since dead fairies are filtered out.
+		this.game.debug.watch("Man Fairy", {
+			health: () => {
+				const [fairy] = this.enemies;
+
+				return fairy ? `${fairy.health} / ${fairy.maxHealth}` : "none";
+			},
+			state: () => this.enemies[0]?.state.constructor.name ?? "none",
 		});
 	}
 
