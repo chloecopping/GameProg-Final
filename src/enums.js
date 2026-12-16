@@ -65,5 +65,4 @@ export const PlayerStateName = {
 	Attacking: "attacking",
 	Death: "death",
 	Reward: "reward",
-	GameOver: "game-over",
 };
