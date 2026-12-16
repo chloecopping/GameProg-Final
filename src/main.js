@@ -18,6 +18,7 @@ import {
 import { CANVAS_HEIGHT, CANVAS_WIDTH, PIXEL_ART } from "./config.js";
 import { StateName } from "./enums.js";
 import GameOverState from "./states/GameOverState.js";
+import VictoryState from "./states/VictoryState.js";
 import InstructionsState from "./states/InstructionsState.js";
 import PlayState from "./states/PlayState.js";
 import TitleScreenState from "./states/TitleScreenState.js";
@@ -33,6 +34,7 @@ game.addState(StateName.TitleScreen, TitleScreenState);
 game.addState(StateName.Instructions, InstructionsState);
 game.addState(StateName.Play, PlayState);
 game.addState(StateName.GameOver, GameOverState);
+game.addState(StateName.Victory, VictoryState);
 
 game.services.stateMachine.change(StateName.TitleScreen);
 game.start();
