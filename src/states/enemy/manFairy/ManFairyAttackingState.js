@@ -1,18 +1,18 @@
 import Animation from "@lib/Animation.js";
 import Sprite from "@lib/Sprite.js";
 import {
-	PLAYER_SWORD_ACTIVE_END,
-	PLAYER_SWORD_ACTIVE_START,
-	PLAYER_SWORD_DAMAGE,
-	PLAYER_SWORD_DURATION,
-	TILE_SIZE,
-} from "@src/config/game.js";
+	FAIRY_ATTACK_ACTIVE_END,
+	FAIRY_ATTACK_ACTIVE_START,
+	FAIRY_ATTACK_DURATION,
+	FAIRY_ATTACK_REACH,
+} from "@src/config.js";
 import { linkSprites } from "@src/config/sprites.js";
 import { ImageName, PlayerStateName, SoundName } from "@src/enums.js";
 import PlayerState from "./PlayerState.js";
+import ManFairyState from "./ManFairyState.js";
 
 /** Performs a brief, movement-locking sword attack. */
-export default class PlayerSwordState extends PlayerState {
+export default class ManFairyAttackingState extends ManFairyState {
 	/** @type {boolean} */
 	isHitboxActive = false;
 
@@ -74,14 +74,13 @@ export default class PlayerSwordState extends PlayerState {
 	enter(props) {
 		super.enter(props);
 		this.isHitboxActive = false;
-		const frames = this.swordFrames[this.player.facing];
-
+		const frames = this.swordFrames;
+		setFacing(getDirectionToward(player.x - fairy.x, player.y - fairy.y));
 		this.animation = new Animation(
 			frames,
-			PLAYER_SWORD_DURATION / frames.length,
+			FAIRY_ATTACK_DURATION / frames.length,
 			1,
 		);
-		this.game.sounds.play(SoundName.Sword);
 
 		this.timer.after(PLAYER_SWORD_ACTIVE_START, () => {
 			this.isHitboxActive = true;
@@ -90,11 +89,13 @@ export default class PlayerSwordState extends PlayerState {
 			this.isHitboxActive = false;
 		});
 		this.timer.after(PLAYER_SWORD_DURATION, () => {
-			this.player.stateMachine.change(PlayerStateName.Idle);
+			this.player.stateMachine.change(PlayerStateName.Move);
 		});
 	}
 
-	/** Puts the sword away, even if the swing is interrupted. @returns {void} */
+	/** Puts the sword away, even if the swing is interrupted.
+	 * @returns {void}
+	 * **/
 	exit() {
 		this.isHitboxActive = false;
 		super.exit();
@@ -106,22 +107,8 @@ export default class PlayerSwordState extends PlayerState {
 	 * @returns {CollisionRectangle | undefined} Sword hitbox, if active.
 	 */
 	getHitbox() {
-		return this.isHitboxActive ? this.player.getTileInFront() : undefined;
-	}
-
-	/**
-	 * Returns whether the swing can still hit. A swing stops at its first
-	 * target.
-	 *
-	 * @param {Enemy} _enemy Enemy the sword touches.
-	 * @returns {boolean} Whether the swing has not hit anything yet.
-	 */
-	canHit(_enemy) {
-		return this.hitEnemies.size === 0;
-	}
-
-	/** @returns {number} Damage a regular swing deals. */
-	get attackDamage() {
-		return PLAYER_SWORD_DAMAGE;
+		return this.isHitboxActive
+			? this.manFairy.getAreaInFront(FAIRY_ATTACK_REACH, 40)
+			: undefined;
 	}
 }
