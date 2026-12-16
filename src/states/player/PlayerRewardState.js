@@ -1,8 +1,10 @@
 import Animation from "@lib/Animation.js";
 import Sprite from "@lib/Sprite.js";
 import {
+	PLAYER_REWARD_BOB_HEIGHT,
 	PLAYER_REWARD_DURATION,
 	PLAYER_REWARD_ICON_OFFSET,
+	PLAYER_REWARD_RISE_DURATION,
 } from "@src/config.js";
 import { ImageName, PlayerStateName, SoundName } from "@src/enums.js";
 import { loadWizardFrames } from "@src/sprites.js";
@@ -19,6 +21,9 @@ export default class PlayerRewardState extends PlayerState {
 
 	/** @type {Sprite} */
 	iconSprite;
+
+	/** @type {number} Seconds since the reward started, for moving the icon. */
+	elapsed = 0;
 
 	/**
 	 * @param {GameServices} game Browser and game services.
@@ -48,6 +53,7 @@ export default class PlayerRewardState extends PlayerState {
 	 */
 	enter(props) {
 		super.enter(props);
+		this.elapsed = 0;
 		// Plays the raise once, holding the last frame until the state ends.
 		this.animation = new Animation(
 			this.rewardFrames,
@@ -62,7 +68,36 @@ export default class PlayerRewardState extends PlayerState {
 	}
 
 	/**
-	 * Draws the wizard, then the pouch icon above his head.
+	 * Advances the wand animation and the rising icon.
+	 *
+	 * @param {number} dt Elapsed seconds.
+	 * @returns {void}
+	 */
+	update(dt) {
+		super.update(dt);
+		this.elapsed += dt;
+	}
+
+	/**
+	 * Returns how far above the wizard's feet the dust icon is: it rises
+	 * quickly at first and slows down, then bobs once it is over his head.
+	 *
+	 * @returns {number} Height in pixels above his feet.
+	 */
+	getIconHeight() {
+		const progress = Math.min(this.elapsed / PLAYER_REWARD_RISE_DURATION, 1);
+		const eased = 1 - (1 - progress) ** 2;
+		const bob =
+			progress < 1
+				? 0
+				: Math.sin((this.elapsed - PLAYER_REWARD_RISE_DURATION) * 10) *
+					PLAYER_REWARD_BOB_HEIGHT;
+
+		return eased * PLAYER_REWARD_ICON_OFFSET + bob;
+	}
+
+	/**
+	 * Draws the wizard, then the dust icon rising over his head.
 	 *
 	 * @param {CanvasRenderingContext2D} context Rendering context.
 	 * @returns {void}
@@ -74,7 +109,7 @@ export default class PlayerRewardState extends PlayerState {
 		this.iconSprite.render(
 			context,
 			Math.round(room.position.x + feet.x - this.iconSprite.width / 2),
-			Math.round(room.position.y + feet.y - PLAYER_REWARD_ICON_OFFSET),
+			Math.round(room.position.y + feet.y - this.getIconHeight()),
 		);
 	}
 }
