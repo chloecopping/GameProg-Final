@@ -16,7 +16,7 @@ const GOAL_LINES = [
 /** Each control: the keys, then what they do. */
 const CONTROLS = [
 	["W A S D or arrow keys", "Move"],
-	["Enter or Space", "Swing your wand"],
+	["Enter", "Swing your wand"],
 	["Walk over a pouch", "Collect fairy dust"],
 	["Escape", "Back to the title"],
 ];

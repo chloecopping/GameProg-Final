@@ -113,7 +113,7 @@ export default class PlayerState extends State {
 	}
 
 	/**
-	 * Starts the action for a pressed key: Enter or Space swings the wand.
+	 * Starts the action for a pressed key: Enter swings the wand.
 	 * Standing and walking share these controls, so both call this before
 	 * handling movement.
 	 *
@@ -122,10 +122,7 @@ export default class PlayerState extends State {
 	tryStartAction() {
 		const { input } = this.game;
 
-		if (
-			input.isKeyPressed(Input.KEYS.ENTER) ||
-			input.isKeyPressed(Input.KEYS.SPACE)
-		) {
+		if (input.isKeyPressed(Input.KEYS.ENTER)) {
 			this.player.stateMachine.change(PlayerStateName.Attacking);
 			return true;
 		}
