@@ -52,9 +52,9 @@ export const ENEMY_HIT_FLASH_INTERVAL = 0.05;
 export const ENEMY_HEALTH_BAR_WIDTH = 30;
 export const ENEMY_HEALTH_BAR_HEIGHT = 4;
 export const ENEMY_HEALTH_BAR_OFFSET = 76;
-// Scaled with the zoomed-out map, so the fairy notices you from about as far
-// across the screen as before.
-export const DETECT_RANGE = 400;
+// How close the wizard has to be before the fairy notices him and chases. Kept
+// small enough that the wizard can outrun him and get away on this map.
+export const DETECT_RANGE = 250;
 // While he hasn't seen the wizard, the fairy wanders at this fraction of his
 // chase speed, so wandering and chasing are easy to tell apart.
 export const FAIRY_WANDER_SPEED_SCALE = 0.5;

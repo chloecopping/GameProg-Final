@@ -15,7 +15,7 @@ const REPATH_INTERVAL = 0.4;
  * away to be lost, so the fairy doesn't flicker between chasing and
  * wandering at the edge of the range.
  */
-const LOSE_RANGE_MULTIPLIER = 1.3;
+const LOSE_RANGE_MULTIPLIER = 1.2;
 
 /**
  * Chases the player along a route from findPath() in src/pathfinding.js,
