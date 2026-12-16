@@ -50,3 +50,11 @@ export const ENEMY_HEALTH_BAR_OFFSET = 76;
 // Scaled with the zoomed-out map, so the fairy notices you from about as far
 // across the screen as before.
 export const DETECT_RANGE = 300;
+
+// Man Fairy attack. Copied from the PLAYER_WAND_* values.
+export const FAIRY_ATTACK_RANGE = 32;
+export const FAIRY_ATTACK_REACH = 36;
+export const FAIRY_ATTACK_DURATION = 0.8;
+export const FAIRY_ATTACK_ACTIVE_START = 0.4;
+export const FAIRY_ATTACK_ACTIVE_END = 0.6;
+export const FAIRY_ATTACK_COOLDOWN = 1;

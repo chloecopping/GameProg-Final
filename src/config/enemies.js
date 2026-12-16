@@ -2,7 +2,7 @@
 export const manFairyDefinition = {
 	health: 3,
 	speed: 65,
-	contactDamage: 1,
+	contactDamage: 2,
 	movement: "aStar",
 	dropChance: 0.5,
 };
