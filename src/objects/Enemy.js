@@ -34,9 +34,6 @@ export default class Enemy extends Entity {
 	stateMachine = new StateMachine();
 
 	/** @type {number} */
-	health;
-
-	/** @type {number} */
 	speed;
 
 	/** @type {number} */
@@ -91,6 +88,9 @@ export default class Enemy extends Entity {
 			EnemyStateName.Death,
 			new EnemyDeathState(services, this),
 		);
+
+		this.maxHealth = this.health;
+
 		this.dropChance = definition.dropChance; // 50% chance to drop something
 		// this.position.x += (TILE_SIZE - this.getHurtbox().width) / 2; // Center the enemy horizontally in its tile
 		// this.position.y += TILE_SIZE - this.getHurtbox().height; // Align the enemy's bottom with the bottom of its tile
@@ -152,7 +152,7 @@ export default class Enemy extends Entity {
 			return;
 		}
 
-		this.health = Math.max(0, this.health - amount);
+		super.takeDamage(amount, sourcePosition);
 
 		if (this.health === 0) {
 			this.services.sounds.play(SoundName.EnemyKill);
@@ -204,7 +204,7 @@ export default class Enemy extends Entity {
 	render(context) {
 		this.stateMachine.render(context);
 
-		if (this.services.debug.isVisible && !this.isDefeated) {
+		if (this.services.debug.isVisible && !this.isDead) {
 			this.renderDebug(context);
 		}
 	}
