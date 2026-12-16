@@ -4,5 +4,5 @@ export const manFairyDefinition = {
 	speed: 65,
 	contactDamage: 2,
 	movement: "aStar",
-	dropChance: 0.5,
+	dropChance: 0.33,
 };
