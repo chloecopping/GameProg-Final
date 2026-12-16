@@ -1,0 +1,65 @@
+import Input from "@lib/Input.js";
+import State from "@lib/State.js";
+import { musicTracks } from "@src/assets.js";
+import { CANVAS_HEIGHT, CANVAS_WIDTH } from "@src/config.js";
+import { FontName, StateName } from "@src/enums.js";
+import Room from "@src/objects/Room.js";
+import { renderMenuBackground } from "./menuBackground.js";
+
+/**
+ * Shows the end of the game until the player returns to the title.
+ *
+ * @extends {State<unknown>}
+ */
+export default class VictoryState extends State {
+	/** @type {Room} Field drawn behind the message. */
+	background;
+
+	/**
+	 * @param {GameServices} game Browser and game services.
+	 */
+	constructor(game) {
+		super(game);
+		this.background = new Room(game);
+	}
+
+	/**
+	 * Starts the game-over music, like Zelda.
+	 *
+	 * @param {unknown} props Transition data.
+	 * @returns {void}
+	 */
+	enter(props) {
+		super.enter(props);
+		this.game.music.play(musicTracks.theme);
+	}
+
+	/**
+	 * @param {number} _dt Elapsed seconds.
+	 * @returns {void}
+	 */
+	update(_dt) {
+		if (this.game.input.isKeyPressed(Input.KEYS.ENTER)) {
+			this.game.stateMachine.change(StateName.TitleScreen);
+		}
+	}
+
+	/**
+	 * @param {CanvasRenderingContext2D} context Rendering context.
+	 * @returns {void}
+	 */
+	render(context) {
+		renderMenuBackground(context, this.background);
+
+		context.fillStyle = "white";
+		context.textAlign = "center";
+		context.font = `56px ${FontName.Fabela}`;
+		context.fillText("You Win!", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
+		context.font = `22px ${FontName.FabiolaThomson}`;
+		context.fillText(
+			"You defeated all 8 Man Fairies",
+			CANVAS_WIDTH / 2 + 40,
+			CANVAS_HEIGHT - 60,
+		);
+	}
+}
