@@ -3,12 +3,14 @@ import State from "@lib/State.js";
 import { musicTracks } from "@src/assets.js";
 import {
 	DEBUG_TOGGLE_KEY,
+	FAIRY_TOTAL,
 	PLAYER_SPAWN_COLUMN,
 	PLAYER_SPAWN_ROW,
 	ROOM_COLUMNS,
 } from "@src/config.js";
 import Pickup from "@src/entities/Pickup.js";
 import Player from "@src/entities/Player.js";
+import { StateName } from "@src/enums.js";
 import ManFairy from "@src/objects/ManFairy.js";
 import Prop from "@src/objects/Prop.js";
 import Room from "@src/objects/Room.js";
@@ -34,6 +36,9 @@ export default class PlayState extends State {
 
 	/** @type {Pickup[]} Pickups lying on the field. */
 	pickups = [];
+
+	/** @type {number} Fairies killed so far this game. */
+	fairiesDefeated = 0;
 
 	/** @type {UserInterface} */
 	userInterface;
@@ -102,14 +107,22 @@ export default class PlayState extends State {
 		this.watchDebugValues();
 		this.game.music.play(musicTracks.field);
 
-		this.enemies = [
-			new ManFairy(this.game, this.room, this.player, {
-				tileIndex: 10 * ROOM_COLUMNS + 34,
-				type: "manFairy",
-				// Scaled with the zoomed-out map, so he still looks as fast as before.
-				speed: 95,
-			}),
-		];
+		this.fairiesDefeated = 0;
+		this.enemies = [this.spawnFairy()];
+	}
+
+	/**
+	 * Creates the next Man Fairy at his spawn tile.
+	 *
+	 * @returns {ManFairy} The new fairy.
+	 */
+	spawnFairy() {
+		return new ManFairy(this.game, this.room, this.player, {
+			tileIndex: 10 * ROOM_COLUMNS + 34,
+			type: "manFairy",
+			// Scaled with the zoomed-out map, so he still looks as fast as before.
+			speed: 95,
+		});
 	}
 
 	/** Stops the music and this game's debug values. @returns {void} */
@@ -153,6 +166,7 @@ export default class PlayState extends State {
 				return fairy ? `${fairy.health} / ${fairy.maxHealth}` : "none";
 			},
 			state: () => this.enemies[0]?.state.constructor.name ?? "none",
+			defeated: () => `${this.fairiesDefeated} / ${FAIRY_TOTAL}`,
 		});
 	}
 
@@ -176,8 +190,31 @@ export default class PlayState extends State {
 		this.checkEnemyCollisions();
 		this.updatePickups(dt);
 		this.dropPouches();
+		this.replaceDefeatedFairies();
+	}
+
+	/**
+	 * Removes fairies whose death animation has finished, then spawns the next
+	 * one, or wins the game once all of them are defeated.
+	 *
+	 * @returns {void}
+	 */
+	replaceDefeatedFairies() {
 		// The death state sets isRemoved once its animation finishes.
-		this.enemies = this.enemies.filter((enemy) => !enemy.isRemoved);
+		const remaining = this.enemies.filter((enemy) => !enemy.isRemoved);
+		this.fairiesDefeated += this.enemies.length - remaining.length;
+		this.enemies = remaining;
+
+		if (this.enemies.length > 0) {
+			return;
+		}
+
+		if (this.fairiesDefeated >= FAIRY_TOTAL) {
+			this.game.stateMachine.change(StateName.Victory);
+			return;
+		}
+
+		this.enemies.push(this.spawnFairy());
 	}
 
 	/**
