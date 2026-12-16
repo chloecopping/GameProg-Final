@@ -146,6 +146,8 @@ The level and score sit in the top corners, with the hearts next to the score, s
 
 - The sound effects and music come from [CS50's Zelda](https://github.com/games50/zelda) by Colton Ogden. The game is inspired by the Zelda Ocarina of Time, so I wanted to
   keep the zelda sounds in this project.
+  - Music: `theme.mp3` (title, instructions and victory), `tail-cave.mp3` (playing), `game-over.mp3` (game over)
+  - Sound effects: `sword.wav` (wand swing), `hurt.wav` (wizard hit), `death.wav` (wizard dies), `enemy-hit.wav` (fairy hit, pouch collected), `enemy-kill.wav` (fairy dies)
 
 ## 📦 Code Packages
 
