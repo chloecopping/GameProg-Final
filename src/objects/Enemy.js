@@ -1,5 +1,10 @@
 import Vector from "@lib/Vector.js";
 import {
+	ENEMY_HEALTH_BAR_HEIGHT,
+	ENEMY_HEALTH_BAR_OFFSET,
+	ENEMY_HEALTH_BAR_WIDTH,
+	ENEMY_HIT_FLASH_DURATION,
+	ENEMY_HIT_FLASH_INTERVAL,
 	ENEMY_KNOCKBACK_DISTANCE,
 	ENEMY_KNOCKBACK_DURATION,
 	ROOM_COLUMNS,
@@ -48,6 +53,9 @@ export default class Enemy extends Entity {
 
 	/** @type {Facing} */
 	knockbackDirection = "down";
+
+	/** @type {number} Seconds left of the blink after a hit. */
+	hitFlashRemaining = 0;
 
 	/**
 	 * @param {GameServices} services Browser and game services.
@@ -118,6 +126,8 @@ export default class Enemy extends Entity {
 	 * @returns {void}
 	 */
 	update(dt) {
+		this.hitFlashRemaining = Math.max(0, this.hitFlashRemaining - dt);
+
 		if (this.knockbackRemaining > 0) {
 			this.updateKnockback(dt);
 			return;
@@ -157,6 +167,23 @@ export default class Enemy extends Entity {
 			this.position.y - sourcePosition.y,
 		);
 		this.knockbackRemaining = ENEMY_KNOCKBACK_DURATION;
+		this.hitFlashRemaining = ENEMY_HIT_FLASH_DURATION;
+	}
+
+	/**
+	 * Returns whether the enemy should draw this frame, blinking for a moment
+	 * after a hit, like the wizard does.
+	 *
+	 * @returns {boolean} Whether the enemy is on a visible blink interval.
+	 */
+	get isVisible() {
+		if (this.hitFlashRemaining === 0) {
+			return true;
+		}
+
+		const flashElapsed = ENEMY_HIT_FLASH_DURATION - this.hitFlashRemaining;
+
+		return Math.floor(flashElapsed / ENEMY_HIT_FLASH_INTERVAL) % 2 === 0;
 	}
 
 	/**
@@ -186,18 +213,55 @@ export default class Enemy extends Entity {
 	}
 
 	/**
-	 * Lets the active state draw the enemy, then adds collision overlays while
-	 * it is alive.
+	 * Lets the active state draw the enemy, then adds its health bar and
+	 * collision overlays while it is alive.
 	 *
 	 * @param {CanvasRenderingContext2D} context Rendering context.
 	 * @returns {void}
 	 */
 	render(context) {
-		super.render(context);
+		if (this.isVisible) {
+			super.render(context);
+		}
+
+		if (!this.isDead) {
+			this.renderHealthBar(context);
+		}
 
 		if (this.services.debug.isVisible && !this.isDead) {
 			this.renderDebug(context);
 		}
+	}
+
+	/**
+	 * Draws a small bar above the enemy's head that shrinks with each hit.
+	 *
+	 * @param {CanvasRenderingContext2D} context Rendering context.
+	 * @returns {void}
+	 */
+	renderHealthBar(context) {
+		const { feet } = this;
+		const x = Math.round(
+			this.room.position.x + feet.x - ENEMY_HEALTH_BAR_WIDTH / 2,
+		);
+		const y = Math.round(
+			this.room.position.y + feet.y - ENEMY_HEALTH_BAR_OFFSET,
+		);
+		const filledWidth = Math.round(
+			(ENEMY_HEALTH_BAR_WIDTH * this.health) / this.maxHealth,
+		);
+
+		context.save();
+		context.fillStyle = "rgba(0, 0, 0, 0.6)";
+		context.fillRect(
+			x - 1,
+			y - 1,
+			ENEMY_HEALTH_BAR_WIDTH + 2,
+			ENEMY_HEALTH_BAR_HEIGHT + 2,
+		);
+		context.fillStyle = "#e03c3c";
+		context.fillRect(x, y, filledWidth, ENEMY_HEALTH_BAR_HEIGHT);
+		context.restore();
 	}
 
 	/**
