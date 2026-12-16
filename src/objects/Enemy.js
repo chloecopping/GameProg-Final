@@ -1,5 +1,7 @@
 import Vector from "@lib/Vector.js";
 import {
+	ENEMY_HIT_FLASH_DURATION,
+	ENEMY_HIT_FLASH_INTERVAL,
 	ENEMY_KNOCKBACK_DISTANCE,
 	ENEMY_KNOCKBACK_DURATION,
 	ROOM_COLUMNS,
@@ -48,6 +50,9 @@ export default class Enemy extends Entity {
 
 	/** @type {Facing} */
 	knockbackDirection = "down";
+
+	/** @type {number} Seconds left of the blink after a hit. */
+	hitFlashRemaining = 0;
 
 	/**
 	 * @param {GameServices} services Browser and game services.
@@ -118,6 +123,8 @@ export default class Enemy extends Entity {
 	 * @returns {void}
 	 */
 	update(dt) {
+		this.hitFlashRemaining = Math.max(0, this.hitFlashRemaining - dt);
+
 		if (this.knockbackRemaining > 0) {
 			this.updateKnockback(dt);
 			return;
@@ -157,6 +164,23 @@ export default class Enemy extends Entity {
 			this.position.y - sourcePosition.y,
 		);
 		this.knockbackRemaining = ENEMY_KNOCKBACK_DURATION;
+		this.hitFlashRemaining = ENEMY_HIT_FLASH_DURATION;
+	}
+
+	/**
+	 * Returns whether the enemy should draw this frame, blinking for a moment
+	 * after a hit, like the wizard does.
+	 *
+	 * @returns {boolean} Whether the enemy is on a visible blink interval.
+	 */
+	get isVisible() {
+		if (this.hitFlashRemaining === 0) {
+			return true;
+		}
+
+		const flashElapsed = ENEMY_HIT_FLASH_DURATION - this.hitFlashRemaining;
+
+		return Math.floor(flashElapsed / ENEMY_HIT_FLASH_INTERVAL) % 2 === 0;
 	}
 
 	/**
@@ -193,7 +217,9 @@ export default class Enemy extends Entity {
 	 * @returns {void}
 	 */
 	render(context) {
-		super.render(context);
+		if (this.isVisible) {
+			super.render(context);
+		}
 
 		if (this.services.debug.isVisible && !this.isDead) {
 			this.renderDebug(context);
