@@ -121,7 +121,7 @@ export default class PlayState extends State {
 			tileIndex: 10 * ROOM_COLUMNS + 34,
 			type: "manFairy",
 			// Scaled with the zoomed-out map, so he still looks as fast as before.
-			speed: 95,
+			speed: 127,
 		});
 	}
 

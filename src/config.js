@@ -1,9 +1,9 @@
 // The fixed logical resolution of the game. The browser scales the canvas to
 // fit the window, so a bigger resolution zooms the map out: the sprites look
-// smaller and the field has room for more enemies. 960 x 540 fits a 60 x 27
-// tile field between the tree strip and a 28 pixel HUD bar.
-export const CANVAS_WIDTH = 960;
-export const CANVAS_HEIGHT = 540;
+// smaller and more of the field fits on screen. 1280 x 720 fits an 80 x 38
+// tile field between the tree strip and a 32 pixel HUD bar.
+export const CANVAS_WIDTH = 1280;
+export const CANVAS_HEIGHT = 720;
 
 // Set to true for pixel-art games so sprites stay crisp when the canvas scales.
 export const PIXEL_ART = true;
@@ -13,7 +13,7 @@ export const DEBUG_TOGGLE_KEY = "Q";
 
 // Field layout.
 export const TILE_SIZE = 16;
-export const HUD_HEIGHT = 28;
+export const HUD_HEIGHT = 32;
 // Dark green, to match the grass field.
 export const HUD_COLOR = "#1e4d2b";
 // Grass strip above the field, so the 88 pixel tall trees on the top row
@@ -26,7 +26,7 @@ export const ROOM_ROWS = Math.floor(
 
 // Player (the wizard). Playtesters found him slow and hard to get away from
 // the fairy, so he is a little faster than before, even with the map zoomed out.
-export const PLAYER_SPEED = 150;
+export const PLAYER_SPEED = 200;
 export const PLAYER_WAND_DAMAGE = 1;
 export const PLAYER_WAND_DURATION = 0.56;
 export const PLAYER_WAND_ACTIVE_START = 0.21;
@@ -51,7 +51,7 @@ export const ENEMY_HEALTH_BAR_HEIGHT = 4;
 export const ENEMY_HEALTH_BAR_OFFSET = 76;
 // Scaled with the zoomed-out map, so the fairy notices you from about as far
 // across the screen as before.
-export const DETECT_RANGE = 300;
+export const DETECT_RANGE = 400;
 
 // Man Fairy attack. Copied from the PLAYER_WAND_* values.
 export const FAIRY_ATTACK_RANGE = 32;
