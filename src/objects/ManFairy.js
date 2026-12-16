@@ -1,6 +1,7 @@
 import { manFairyDefinition } from "@src/config/enemies.js";
 import { EnemyStateName } from "@src/enums.js";
 import ManFairyAttackingState from "../states/enemy/manFairy/ManFairyAttackingState.js";
+import ManFairyIdleState from "../states/enemy/manFairy/ManFairyIdleState.js";
 import ManFairyMoveState from "../states/enemy/manFairy/ManFairyMoveState.js";
 import Enemy from "./Enemy.js";
 
@@ -16,6 +17,10 @@ export default class ManFairy extends Enemy {
 		super(services, room, player, spawn, manFairyDefinition);
 
 		this.stateMachine.add(
+			EnemyStateName.Idle,
+			new ManFairyIdleState(services, this),
+		);
+		this.stateMachine.add(
 			EnemyStateName.Move,
 			new ManFairyMoveState(services, this),
 		);
@@ -23,6 +28,6 @@ export default class ManFairy extends Enemy {
 			EnemyStateName.Attacking,
 			new ManFairyAttackingState(services, this),
 		);
-		this.stateMachine.change(EnemyStateName.Move);
+		this.stateMachine.change(EnemyStateName.Idle);
 	}
 }

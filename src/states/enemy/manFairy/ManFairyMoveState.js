@@ -2,7 +2,10 @@ import { FAIRY_ATTACK_COOLDOWN, FAIRY_ATTACK_RANGE } from "@src/config.js";
 import { EnemyStateName } from "@src/enums.js";
 import ManFairyState from "./ManFairyState.js";
 
-/** Lets the ManFairy's movement strategy decide how it moves. */
+/**
+ * The Man Fairy's chasing state: his movement strategy decides how he
+ * moves. Goes back to idle when he loses the wizard, and swings when close.
+ */
 export default class ManFairyMoveState extends ManFairyState {
 	/** @type {Record<Facing, readonly ActorFrame[]>} */
 	walkingFrames;
@@ -42,6 +45,11 @@ export default class ManFairyMoveState extends ManFairyState {
 	update(dt) {
 		super.update(dt);
 		this.attackDelay = Math.max(0, this.attackDelay - dt);
+
+		if (!this.manFairy.movementStrategy.canDetect(this.manFairy)) {
+			this.manFairy.stateMachine.change(EnemyStateName.Idle);
+			return;
+		}
 
 		const facing = this.manFairy.facing;
 
