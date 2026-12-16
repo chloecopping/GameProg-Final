@@ -35,6 +35,9 @@ export default class TitleScreenState extends State {
 	}
 
 	/**
+	 * Starts the game when Enter is pressed, or opens the instructions when I is
+	 * pressed.
+	 *
 	 * @param {number} _dt Elapsed seconds.
 	 * @returns {void}
 	 */
