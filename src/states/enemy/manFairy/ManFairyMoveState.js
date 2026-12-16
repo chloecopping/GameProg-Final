@@ -1,10 +1,13 @@
-import { FAIRY_ATTACK_RANGE, FAIRY_ATTACK_COOLDOWN } from "@src/config.js";
+import { FAIRY_ATTACK_COOLDOWN, FAIRY_ATTACK_RANGE } from "@src/config.js";
+import { EnemyStateName } from "@src/enums.js";
 import ManFairyState from "./ManFairyState.js";
 
 /** Lets the ManFairy's movement strategy decide how it moves. */
 export default class ManFairyMoveState extends ManFairyState {
 	/** @type {Record<Facing, readonly ActorFrame[]>} */
 	walkingFrames;
+
+	/** Seconds left before the Man Fairy can swing again. */
 	attackDelay = 0;
 
 	/**
@@ -38,13 +41,14 @@ export default class ManFairyMoveState extends ManFairyState {
 	 */
 	update(dt) {
 		super.update(dt);
-		this.attackDelay -= 1;
+		this.attackDelay = Math.max(0, this.attackDelay - dt);
+
 		const facing = this.manFairy.facing;
 
 		this.manFairy.movementStrategy.update(this.manFairy, dt);
 
-		if (this.attackDelay <= 0 && this.isPlayerInAttackRange(this.manFairy)) {
-			this.manFairy.stateMachine.change("attacking");
+		if (this.attackDelay <= 0 && this.isPlayerInAttackRange()) {
+			this.manFairy.stateMachine.change(EnemyStateName.Attacking);
 			return;
 		}
 		if (this.manFairy.facing !== facing) {
@@ -53,22 +57,24 @@ export default class ManFairyMoveState extends ManFairyState {
 	}
 
 	/**
-	 * Returns undefined because the Man Fairy doesn't hurt the wizard by walking into them.
-	 * @returns
+	 * Walking into the wizard does not hurt them; only the swing does.
+	 *
+	 * @returns {undefined} No hitbox while moving.
 	 */
 	getHitbox() {
-		return undefined; // Man Fairy doesn't hurt the wizard by walking into them.
+		return undefined;
 	}
 
 	/**
-	 * Checks if the player is within the attack range of the enemy.
+	 * Checks if the wizard is close enough to swing at, like canDetect() in
+	 * AStarMovementStrategy.
 	 *
-	 * @param {ManFairy} enemy The enemy to check.
-	 * @returns {boolean} True if the player is in attack range, false otherwise.
+	 * @returns {boolean} Whether the wizard is in attack range.
 	 */
-	isPlayerInAttackRange(enemy) {
-		const dx = enemy.player.position.x - enemy.position.x;
-		const dy = enemy.player.position.y - enemy.position.y;
+	isPlayerInAttackRange() {
+		const { player, position } = this.manFairy;
+		const dx = player.position.x - position.x;
+		const dy = player.position.y - position.y;
 
 		return Math.hypot(dx, dy) <= FAIRY_ATTACK_RANGE;
 	}

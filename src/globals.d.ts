@@ -21,6 +21,7 @@ declare global {
 
 	type EnemyStates = {
 		readonly Move: "move";
+		readonly Attacking: "attacking";
 		readonly Death: "death";
 	};
 

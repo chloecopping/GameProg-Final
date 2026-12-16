@@ -43,6 +43,7 @@ export const SoundName = {
 /** @type {EnemyStates} */
 export const EnemyStateName = {
 	Move: "move",
+	Attacking: "attacking",
 	Death: "death",
 };
 

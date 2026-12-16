@@ -1,72 +1,47 @@
 import Animation from "@lib/Animation.js";
-import Sprite from "@lib/Sprite.js";
 import {
 	FAIRY_ATTACK_ACTIVE_END,
 	FAIRY_ATTACK_ACTIVE_START,
 	FAIRY_ATTACK_DURATION,
 	FAIRY_ATTACK_REACH,
 } from "@src/config.js";
-import { linkSprites } from "@src/config/sprites.js";
-import { ImageName, PlayerStateName, SoundName } from "@src/enums.js";
-import PlayerState from "./PlayerState.js";
+import { getDirectionToward } from "@src/directions.js";
+import { EnemyStateName, ImageName } from "@src/enums.js";
+import { loadSprites } from "@src/frames.js";
+import { enemySprites } from "@src/sprites.js";
 import ManFairyState from "./ManFairyState.js";
 
-/** Performs a brief, movement-locking sword attack. */
+/** Performs a brief, movement-locking swing at the wizard. */
 export default class ManFairyAttackingState extends ManFairyState {
 	/** @type {boolean} */
 	isHitboxActive = false;
 
-	/** @type {Record<Facing, readonly ActorFrame[]>} */
-	swordFrames;
+	/** @type {boolean} */
+	hasHit = false;
+
+	/** @type {readonly ActorFrame[]} */
+	attackFrames;
 
 	/**
 	 * @param {GameServices} game Browser and game services.
-	 * @param {Player} player Player that owns this state.
+	 * @param {ManFairy} manFairy ManFairy that owns this state.
 	 */
-	constructor(game, player) {
-		super(game, player);
-		const swing = Sprite.loadByConfig(
+	constructor(game, manFairy) {
+		super(game, manFairy);
+		this.attackFrames = loadSprites(
 			game.images.get(ImageName.Fairy1),
-			linkSprites["sword-swing"],
-		);
-		const down = swing.down ?? [];
-		const up = swing.up ?? [];
-		const left = swing.left ?? [];
-
-		if (down.length !== 3 || up.length !== 3 || left.length !== 3) {
-			throw new Error("Link needs three sword frames for down, up, and left.");
-		}
-
-		// Down and left frames have Link's body at their right edge, so shifting
-		// each frame left by its extra width keeps his body still. Mirrored right
-		// frames put the body at their left edge and need no shift.
-		this.swordFrames = {
-			down: down.map((sprite) => ({
-				sprite,
-				isMirrored: false,
-				offsetX: TILE_SIZE - sprite.width,
-			})),
-			up: up.map((sprite) => ({
-				sprite,
-				isMirrored: false,
-				offsetY: -16,
-			})),
-			left: left.map((sprite) => ({
-				sprite,
-				isMirrored: false,
-				offsetX: TILE_SIZE - sprite.width,
-				offsetY: -16,
-			})),
-			right: left.map((sprite) => ({
-				sprite,
-				isMirrored: true,
-				offsetY: -16,
-			})),
-		};
+			enemySprites.manFairy.attack,
+			4,
+		).map((sprite) => ({
+			sprite,
+			anchorX: sprite.width / 2,
+			anchorY: sprite.height,
+		}));
 	}
 
 	/**
-	 * Starts the swing and schedules its damage window and end.
+	 * Turns toward the wizard, starts the swing and schedules its damage
+	 * window and end.
 	 *
 	 * @param {unknown} props Transition data.
 	 * @returns {void}
@@ -74,41 +49,53 @@ export default class ManFairyAttackingState extends ManFairyState {
 	enter(props) {
 		super.enter(props);
 		this.isHitboxActive = false;
-		const frames = this.swordFrames;
-		setFacing(getDirectionToward(player.x - fairy.x, player.y - fairy.y));
+		this.hasHit = false;
+
+		const { player, position } = this.manFairy;
+		this.manFairy.setFacing(
+			getDirectionToward(
+				player.position.x - position.x,
+				player.position.y - position.y,
+			),
+		);
+
 		this.animation = new Animation(
-			frames,
-			FAIRY_ATTACK_DURATION / frames.length,
+			this.attackFrames,
+			FAIRY_ATTACK_DURATION / this.attackFrames.length,
 			1,
 		);
 
-		this.timer.after(PLAYER_SWORD_ACTIVE_START, () => {
+		this.timer.after(FAIRY_ATTACK_ACTIVE_START, () => {
 			this.isHitboxActive = true;
 		});
-		this.timer.after(PLAYER_SWORD_ACTIVE_END, () => {
+		this.timer.after(FAIRY_ATTACK_ACTIVE_END, () => {
 			this.isHitboxActive = false;
 		});
-		this.timer.after(PLAYER_SWORD_DURATION, () => {
-			this.player.stateMachine.change(PlayerStateName.Move);
+		this.timer.after(FAIRY_ATTACK_DURATION, () => {
+			this.manFairy.stateMachine.change(EnemyStateName.Move);
 		});
 	}
 
-	/** Puts the sword away, even if the swing is interrupted.
-	 * @returns {void}
-	 * **/
+	/** Puts the swing away, even if it is interrupted. @returns {void} */
 	exit() {
 		this.isHitboxActive = false;
 		super.exit();
 	}
 
 	/**
-	 * Returns the tile in front of Link while the swing's damage window is open.
+	 * Returns the area in front of the Man Fairy while the swing's damage
+	 * window is open and it has not hit yet.
 	 *
-	 * @returns {CollisionRectangle | undefined} Sword hitbox, if active.
+	 * @returns {CollisionRectangle | undefined} Swing hitbox, if active.
 	 */
 	getHitbox() {
-		return this.isHitboxActive
+		return this.isHitboxActive && !this.hasHit
 			? this.manFairy.getAreaInFront(FAIRY_ATTACK_REACH, 40)
 			: undefined;
+	}
+
+	/** Stops the swing from hitting more than once. @returns {void} */
+	confirmHit() {
+		this.hasHit = true;
 	}
 }
