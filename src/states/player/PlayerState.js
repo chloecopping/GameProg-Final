@@ -122,10 +122,7 @@ export default class PlayerState extends State {
 	tryStartAction() {
 		const { input } = this.game;
 
-		if (
-			input.isKeyPressed(Input.KEYS.ENTER) ||
-			input.isKeyPressed(Input.KEYS.SPACE)
-		) {
+		if (input.isKeyPressed(Input.KEYS.ENTER)) {
 			this.player.stateMachine.change(PlayerStateName.Attacking);
 			return true;
 		}
