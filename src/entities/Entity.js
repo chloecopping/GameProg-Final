@@ -1,3 +1,4 @@
+import StateMachine from "@lib/StateMachine.js";
 import Vector from "@lib/Vector.js";
 import { TILE_SIZE } from "@src/config.js";
 import { stepUntilBlocked } from "@src/directions.js";
@@ -33,6 +34,55 @@ export default class Entity {
 	 * @type {boolean}
 	 */
 	isFacingLeft = false;
+
+	/**
+	 * Each subclass registers its own states here.
+	 *
+	 * @type {StateMachine}
+	 */
+	stateMachine = new StateMachine();
+
+	/** @type {number} */
+	maxHealth = 0;
+
+	/** @type {number} */
+	health = 0;
+
+	/** @returns {boolean} Whether the entity has run out of health. */
+	get isDead() {
+		return this.health === 0;
+	}
+
+	/**
+	 * Lowers health by an amount, never below 0. Subclasses add their own reactions.
+	 *
+	 * @param {number} amount Damage to take.
+	 * @param {Vector} [_sourcePosition] Where the hit came from.
+	 * @returns {void}
+	 */
+	takeDamage(amount, _sourcePosition) {
+		this.health = Math.max(0, this.health - amount);
+	}
+
+	/**
+	 * Updates the active state.
+	 *
+	 * @param {number} dt Elapsed seconds.
+	 * @returns {void}
+	 */
+	update(dt) {
+		this.stateMachine.update(dt);
+	}
+
+	/**
+	 * Lets the active state draw the entity.
+	 *
+	 * @param {CanvasRenderingContext2D} context Rendering context.
+	 * @returns {void}
+	 */
+	render(context) {
+		this.stateMachine.render(context);
+	}
 
 	/**
 	 * @param {Room} room Room the entity is in.

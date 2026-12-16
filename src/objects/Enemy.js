@@ -1,4 +1,3 @@
-import StateMachine from "@lib/StateMachine.js";
 import Vector from "@lib/Vector.js";
 import {
 	ENEMY_KNOCKBACK_DISTANCE,
@@ -29,12 +28,6 @@ export default class Enemy extends Entity {
 
 	/** @type {MovementStrategy} */
 	movementStrategy;
-
-	/** @type {StateMachine} */
-	stateMachine = new StateMachine();
-
-	/** @type {number} */
-	health;
 
 	/** @type {number} */
 	speed;
@@ -91,6 +84,9 @@ export default class Enemy extends Entity {
 			EnemyStateName.Death,
 			new EnemyDeathState(services, this),
 		);
+
+		this.maxHealth = this.health;
+
 		this.dropChance = definition.dropChance; // 50% chance to drop something
 		// this.position.x += (TILE_SIZE - this.getHurtbox().width) / 2; // Center the enemy horizontally in its tile
 		// this.position.y += TILE_SIZE - this.getHurtbox().height; // Align the enemy's bottom with the bottom of its tile
@@ -110,11 +106,6 @@ export default class Enemy extends Entity {
 		return new movementStrategies[name]();
 	}
 
-	/** @returns {boolean} Whether the enemy has run out of health. */
-	get isDefeated() {
-		return this.health === 0;
-	}
-
 	/**
 	 * Updates knockback feedback, otherwise the active state.
 	 *
@@ -132,7 +123,7 @@ export default class Enemy extends Entity {
 			return;
 		}
 
-		this.stateMachine.update(dt);
+		super.update(dt);
 	}
 
 	/** @returns {EnemyState} The active state, which answers for the enemy's combat. */
@@ -148,11 +139,11 @@ export default class Enemy extends Entity {
 	 * @returns {void}
 	 */
 	takeDamage(amount, sourcePosition) {
-		if (this.isDefeated || this.knockbackRemaining > 0) {
+		if (this.isDead || this.knockbackRemaining > 0) {
 			return;
 		}
 
-		this.health = Math.max(0, this.health - amount);
+		super.takeDamage(amount, sourcePosition);
 
 		if (this.health === 0) {
 			this.services.sounds.play(SoundName.EnemyKill);
@@ -202,9 +193,9 @@ export default class Enemy extends Entity {
 	 * @returns {void}
 	 */
 	render(context) {
-		this.stateMachine.render(context);
+		super.render(context);
 
-		if (this.services.debug.isVisible && !this.isDefeated) {
+		if (this.services.debug.isVisible && !this.isDead) {
 			this.renderDebug(context);
 		}
 	}
