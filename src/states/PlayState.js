@@ -9,6 +9,7 @@ import {
 } from "@src/config.js";
 import Player from "@src/entities/Player.js";
 import ManFairy from "@src/objects/ManFairy.js";
+import Pickup from "@src/objects/Pickup.js";
 import Prop from "@src/objects/Prop.js";
 import Room from "@src/objects/Room.js";
 import { renderCollisionDebug } from "@src/roomCollision.js";
@@ -23,6 +24,8 @@ import UserInterface from "@src/services/UserInterface.js";
 export default class PlayState extends State {
 	/** @type {Room} */
 	room;
+
+	/** @type {Pickup[]} */ pickups = [];
 
 	/** @type {Player} */
 	player;
@@ -148,21 +151,32 @@ export default class PlayState extends State {
 	 * @returns {void}
 	 */
 	update(dt) {
-		const { debug, input } = this.game;
-
-		if (input.isKeyPressed(DEBUG_TOGGLE_KEY)) {
-			debug.setVisible(!debug.isVisible);
-		}
-
-		this.player.update(dt);
-
-		for (const enemy of this.enemies) {
-			enemy.update(dt);
-		}
-
-		this.checkEnemyCollisions();
 		// The death state sets isRemoved once its animation finishes.
+		new FairyDustPouch(this.game, enemy.position.x, enemy.position.y)
 		this.enemies = this.enemies.filter((enemy) => !enemy.isRemoved);
+	}
+
+	/**
+	 * Updates the pickups in the given room.
+	 *
+	 * @param {*} room a room object that contains pickups to be updated
+	 * @param {*} dt elapsed seconds since the last update
+	 * @returns {void}
+	 */
+	updatePickups(room, dt) {
+		room.pickups = room.pickups.filter((this.pickups) => {
+			this.pickups.update(dt);
+
+			if (
+				this.pickups.collectDelay > 0 ||
+				!isAABBCollision(this.player.getHurtbox(), this.pickups.getHurtbox())
+			) {
+				return true;
+			}
+
+			this.pickups.onCollect(this.player);
+			return false;
+		});
 	}
 
 	/**
@@ -198,5 +212,8 @@ export default class PlayState extends State {
 		if (this.player.isDead) {
 			this.player.render(context);
 		}
+
+		this.userInterface.render(context)
+		this.dustCounter.render(context)
 	}
 }
