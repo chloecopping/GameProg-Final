@@ -2,8 +2,19 @@ import { getRandomPositiveNumber, pickRandomElement } from "@lib/Random.js";
 import { Direction } from "@src/enums.js";
 import MovementStrategy from "./MovementStrategy.js";
 
-/** Ignores Link and walks in random directions, turning when blocked. */
+/** Ignores the player and walks in random directions, turning when blocked. */
 export default class WanderMovementStrategy extends MovementStrategy {
+	/** @type {number} Fraction of the enemy's speed used while wandering. */
+	speedScale;
+
+	/**
+	 * @param {number} [speedScale=1] Fraction of the enemy's speed to wander at.
+	 */
+	constructor(speedScale = 1) {
+		super();
+		this.speedScale = speedScale;
+	}
+
 	/** @type {Facing | undefined} */
 	direction;
 
@@ -38,7 +49,7 @@ export default class WanderMovementStrategy extends MovementStrategy {
 			this.remaining = getRandomPositiveNumber(0.5, 1.5);
 		}
 
-		const distance = enemy.speed * dt;
+		const distance = enemy.speed * this.speedScale * dt;
 		const moved = enemy.move(this.direction, distance);
 
 		enemy.setFacing(this.direction);
