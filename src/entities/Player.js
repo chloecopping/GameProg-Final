@@ -87,7 +87,7 @@ export default class Player extends Entity {
 	takeDamage(amount, _sourcePosition) {
 		if (this.isDead || this.damageCooldown > 0) return;
 
-		this.health = Math.max(0, this.health - amount);
+		super.takeDamage(amount, _sourcePosition);
 		this.damageCooldown = PLAYER_DAMAGE_COOLDOWN; // so one touch isn't 60 hits a second
 		this.notify({ type: "health", value: this.health, max: this.maxHealth }); // updates the hearts
 
@@ -98,11 +98,6 @@ export default class Player extends Entity {
 		}
 
 		this.services.sounds.play(SoundName.Hurt);
-	}
-
-	/** @returns {boolean} Whether the wizard has run out of health. */
-	get isDead() {
-		return this.health === 0;
 	}
 
 	/**
