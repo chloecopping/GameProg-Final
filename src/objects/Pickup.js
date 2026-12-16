@@ -1,4 +1,5 @@
 import Sprite from "@lib/Sprite.js";
+import { PlayerStateName } from "@src/enums.js";
 
 /**
  * Represents a pickup item in the game.
@@ -25,8 +26,14 @@ export default class Pickup {
 	 *
 	 * @param {Player} player The player who collected the pickup.
 	 */
-	onCollect() {
+	onCollect(player) {
+        switch (this.type) {
+			case "dust":
+				player.notify({ type: "dust", value: (player.dust += 1) });
+				break;
+        default:
 		throw new Error("Each pickup decides what collect() does.");
+
 	}
 
 	/**
@@ -68,4 +75,3 @@ export default class Pickup {
 			height: 40,
 		};
 	}
-}
