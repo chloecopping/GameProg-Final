@@ -1,4 +1,3 @@
-import StateMachine from "@lib/StateMachine.js";
 import Vector from "@lib/Vector.js";
 import {
 	ENEMY_KNOCKBACK_DISTANCE,
@@ -29,9 +28,6 @@ export default class Enemy extends Entity {
 
 	/** @type {MovementStrategy} */
 	movementStrategy;
-
-	/** @type {StateMachine} */
-	stateMachine = new StateMachine();
 
 	/** @type {number} */
 	speed;
@@ -127,7 +123,7 @@ export default class Enemy extends Entity {
 			return;
 		}
 
-		this.stateMachine.update(dt);
+		super.update(dt);
 	}
 
 	/** @returns {EnemyState} The active state, which answers for the enemy's combat. */
@@ -197,7 +193,7 @@ export default class Enemy extends Entity {
 	 * @returns {void}
 	 */
 	render(context) {
-		this.stateMachine.render(context);
+		super.render(context);
 
 		if (this.services.debug.isVisible && !this.isDead) {
 			this.renderDebug(context);
