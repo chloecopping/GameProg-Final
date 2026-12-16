@@ -110,11 +110,6 @@ export default class Enemy extends Entity {
 		return new movementStrategies[name]();
 	}
 
-	/** @returns {boolean} Whether the enemy has run out of health. */
-	get isDefeated() {
-		return this.health === 0;
-	}
-
 	/**
 	 * Updates knockback feedback, otherwise the active state.
 	 *
@@ -148,7 +143,7 @@ export default class Enemy extends Entity {
 	 * @returns {void}
 	 */
 	takeDamage(amount, sourcePosition) {
-		if (this.isDefeated || this.knockbackRemaining > 0) {
+		if (this.isDead || this.knockbackRemaining > 0) {
 			return;
 		}
 
