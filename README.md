@@ -1,3 +1,17 @@
+# 🧚 Man Fairy
+
+**Man Fairy** is a top-down fantasy action game that runs in the browser. You've stolen an evil Man Fairy's wand, and now he's hunting you. Move with **W A S D**, swing the wand with **Enter**, and collect hidden pouches of fairy dust to power up your attacks. Defeat all 8 fairies without losing all your hearts to win.
+
+**Who it's for:**
+- **Players who like quick, retro-style action games** get a short, replayable chase-and-fight game with pixel art and classic sound effects, with nothing to install.
+- **Programming students** get a readable example of a JavaScript game built with state machines, inheritance, the Observer pattern and A\* pathfinding, with JSDoc on every class and function.
+
+**Context:** this is my final project for **Game Programming at John Abbott College (Fall 2026)**. I designed and built the whole game myself, from the proposal and contract through playtesting and the final build.
+
+**Controls:** W A S D to move · Enter to attack · I for instructions · Esc to go back to the title screen
+
+---
+
 # Final Project
 
 - [x] Read the [project requirements](http://game.singh.gg/docs/project/requirements).
@@ -28,7 +42,7 @@ Using Matter.js? Uncomment its `<script>` tag in `index.html` and the build will
 
 ## ✒️ Pitch
 
-This game is going to be a fantasy type rpg game. You are going to be chased by an evil man fairy that is trying to kill you because you stole his wand. The controls are going to use “w a s d” to move, and to attack with your wand you press “Enter”. You will have pouches hidden around the map that you can use to collect fairy dust, this will allow you to increase your damage to your opponent.
+This game is a fantasy RPG. You are chased by an evil Man Fairy who is trying to kill you because you stole his wand. You move with W A S D and attack with your wand by pressing Enter. Pouches of fairy dust are hidden around the map, and collecting them increases the damage you deal to your opponent.
 
 ## 📜 Contract
 
@@ -113,7 +127,7 @@ stateDiagram-v2
 
 ![Title screen](./docs/wireframes/title.png)
 
-The font will be more whimsical, but this was the best of given options.
+The font will be more whimsical, but this was the best of the given options.
 
 ![Gameplay](./docs/wireframes/play.png)
 
@@ -127,7 +141,7 @@ The level and score sit in the top corners, with the hearts next to the score, s
 1. **Map:** [Free forest top down pack, 16x16](https://lamorapedia.itch.io/grasslands-free)
 2. **Player:** [LuizMelo's Wizard Pack](https://luizmelo.itch.io/wizard-pack)
 3. **Man Fairy:** [Elthen's Fairy Sprites](https://elthen.itch.io/2d-pixel-art-fairy-sprites)
-6. **Accessories & Hearts:** [Game - itch.io](https://itch.io/queue/c/5056770/game?game_id=367853&password=)
+4. **Accessories & Hearts:** [Game - itch.io](https://itch.io/queue/c/5056770/game?game_id=367853&password=)
 
 
 #### Backup Options
@@ -144,8 +158,7 @@ The level and score sit in the top corners, with the hearts next to the score, s
 
 ### 🔊 Sounds
 
-- The sound effects and music come from [CS50's Zelda](https://github.com/games50/zelda) by Colton Ogden. The game is inspired by the Zelda Ocarina of Time, so I wanted to
-  keep the zelda sounds in this project.
+- The sound effects and music come from [CS50's Zelda](https://github.com/games50/zelda) by Colton Ogden. The game is inspired by The Legend of Zelda: Ocarina of Time, so I wanted to keep the Zelda sounds in this project.
   - Music: `theme.mp3` (title, instructions and victory), `tail-cave.mp3` (playing), `game-over.mp3` (game over)
   - Sound effects: `sword.wav` (wand swing), `hurt.wav` (wizard hit), `death.wav` (wizard dies), `enemy-hit.wav` (fairy hit, pouch collected), `enemy-kill.wav` (fairy dies)
 
@@ -172,7 +185,7 @@ What our playtesters told us:
 - Movement felt good. Four of five testers said the controls were responsive, sharp and intuitive.
 - Players didn't know what the goal was. Three testers said there were no instructions and they weren't sure what they were supposed to do.
 - The wand attack doesn't damage the Man Fairy yet, so there was no way to fight back. This was the thing most testers wanted to see.
-- The player feels slow and it's hard to outrun the fairy. His contact damage hits again right away because there are no "invincibility" frames to allow the player to have a chance to escape.
+- The player feels slow and it's hard to outrun the fairy. His contact damage hits again right away because there are no invincibility frames to give the player a chance to escape.
 - Testers liked the fairy's chase and the death animation.
 - Testers wanted enemies with different attacks, and looked forward to the fairy dust damage boost.
 - Two testers called the HealthStone the riskiest item and said it doesn't change gameplay much.
@@ -181,7 +194,7 @@ What we're changing because of it:
 
 - **Wand attack:** finishing the Enter attack so it damages the Man Fairy, since fighting back is the core of the game.
 - **Instructions and goal:** making the Instructions screen reachable with I from the title, and adding a line that explains the goal (defeat every Man Fairy without losing all your hearts).
-- **Invincibility frames:** after the player takes a hit, they can't be hurt again for a short moment, so one touch doesn't drain all the hearts at "once".
+- **Invincibility frames:** after the player takes a hit, they can't be hurt again for a short moment, so one touch doesn't drain all the hearts at once.
 - **Player speed:** raising the walking speed a little so the player can get away from the fairy.
 - **Man Fairy attacks:** instead of only contact damage, the Man Fairy gets a real attack in his Attacking state, which testers asked for.
-- **Cutting the HealthStone:** dropping it, as testers suggested, to make room for the fairy's attacks and keep the scope finishable (to make sure I can finish in time, but still make the game fun 🙂 )
+- **Cutting the HealthStone:** dropping it, as testers suggested, to make room for the fairy's attacks and keep the scope finishable (to make sure I can finish in time, but still make the game fun 🙂)
